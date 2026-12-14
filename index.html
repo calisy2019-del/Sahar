@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سحر 🍊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2E5CB;
+  --paper-light: #FBF3E0;
+  --paper-dark: #E8D8B5;
+  --kraft: #C9A875;
+  --ink: #1F1309;
+  --ink-brown: #4A3020;
+  --ink-blue: #2A4A6B;
+  --wine: #7A2233;
+  --wine-dark: #4A1119;
+  --gold: #B08030;
+  --gold-light: #E0B860;
+  --coffee: #8B5A2B;
+  --purple: #6B4E8C;
+  --sticky-yellow: #F5E29E;
+  --sticky-pink: #F5C8D0;
+  --sticky-mint: #C8E5D0;
+  --sticky-purple: #DDC4E5;
+  --tape: rgba(200, 180, 130, 0.7);
+  --shadow: rgba(40, 20, 5, 0.15);
+  --shadow-deep: rgba(40, 20, 5, 0.35);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: #2A1E14;
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 2;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* ===== بافت پس‌زمینه (میز چوبی) ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(180, 130, 70, 0.15), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(140, 90, 40, 0.2), transparent 60%),
+    linear-gradient(135deg, #2A1E14 0%, #3D2A1A 50%, #2A1E14 100%);
+  z-index: -3;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 3px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 30px, rgba(180, 130, 70, 0.03) 30px, rgba(180, 130, 70, 0.03) 31px);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* ===== نوار پیشرفت ===== */
+.progress-wrap {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--wine), var(--gold));
+  background-size: 200% 100%;
+  animation: progressShine 4s linear infinite;
+  box-shadow: 0 0 10px rgba(200, 150, 60, 0.6);
+  transition: width 0.15s ease-out;
+}
+@keyframes progressShine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ===== دکمه موزیک (مدال کوچک) ===== */
+.music-charm {
+  position: fixed;
+  top: 24px; left: 24px;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background:
+    radial-gradient(circle at 30% 30%, #F5E5C0, #C9A875 60%, #8B6B3A 100%);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--ease-bounce), box-shadow 0.35s;
+  padding: 0;
+  font-size: 24px;
+  color: var(--ink);
+}
+.music-charm:hover {
+  transform: scale(1.1) rotate(-6deg);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+.music-charm.playing {
+  border-color: var(--gold-light);
+  animation: charmPulse 2s ease-in-out infinite;
+}
+.music-charm.playing::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+  animation: charmRing 2s ease-out infinite;
+}
+@keyframes charmPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes charmRing {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ===== کاور دفترچه ===== */
+.diary-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, rgba(100, 60, 20, 0.2), rgba(20, 10, 5, 0.8));
+  transition: opacity 0.9s ease, transform 0.9s var(--ease-out);
+  cursor: pointer;
+  overflow: hidden;
+}
+.diary-cover.opened {
+  opacity: 0;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
+.cover-book {
+  width: min(360px, 78vw);
+  aspect-ratio: 3 / 4;
+  position: relative;
+  transform: perspective(1200px) rotateY(-8deg) rotateX(2deg);
+  transition: transform 0.8s var(--ease-out);
+  animation: coverFloat 4s ease-in-out infinite;
+}
+.diary-cover:hover .cover-book {
+  transform: perspective(1200px) rotateY(0) rotateX(0) scale(1.03);
+}
+@keyframes coverFloat {
+  0%, 100% { transform: perspective(1200px) rotateY(-8deg) rotateX(2deg) translateY(0); }
+  50% { transform: perspective(1200px) rotateY(-8deg) rotateX(2deg) translateY(-10px); }
+}
+
+.cover-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px 14px 14px 8px;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(140, 80, 40, 0.9), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(80, 40, 20, 0.9), transparent 60%),
+    linear-gradient(135deg, #6B3A1E 0%, #4A2410 50%, #3A1808 100%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.7),
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 40px rgba(0, 0, 0, 0.4),
+    inset 0 2px 0 rgba(200, 150, 90, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+  overflow: hidden;
+  position: relative;
+}
+.cover-front::before {
+  /* بافت چرم */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(200, 150, 90, 0.1) 0.5px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(200, 150, 90, 0.08) 0.5px, transparent 1px),
+    radial-gradient(circle at 40% 80%, rgba(0, 0, 0, 0.15) 0.5px, transparent 1px);
+  background-size: 12px 12px, 16px 16px, 20px 20px;
+  pointer-events: none;
+}
+.cover-front::after {
+  /* حاشیه تزئینی */
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1.5px solid rgba(200, 150, 90, 0.5);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.cover-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 70px;
+  background: linear-gradient(180deg, #C0392B, #7A2233);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  z-index: 2;
+}
+
+.cover-title {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: clamp(70px, 12vw, 100px);
+  font-weight: 700;
+  color: #E0B860;
+  text-shadow:
+    0 2px 0 #8B6B3A,
+    0 4px 10px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(200, 150, 60, 0.4);
+  line-height: 1.2;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.cover-sub {
+  font-family: 'Lalezar', cursive;
+  font-size: 18px;
+  color: #C9A875;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+.cover-hint {
+  position: absolute;
+  bottom: 40px;
+  font-family: 'Lalezar', cursive;
+  font-size: 15px;
+  color: #E0B860;
+  animation: hintPulse 2s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.cover-edge {
+  position: absolute;
+  top: 4px; bottom: 4px;
+  right: -8px;
+  width: 16px;
+  background: linear-gradient(to right, #F5E5C0, #D4B890);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== محتوای دفترچه ===== */
+.diary {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease 0.4s;
+}
+.diary.revealed { opacity: 1; }
+
+.page {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  perspective: 1500px;
+}
+.page:first-child { padding-top: 100px; }
+
+.paper {
+  width: 100%;
+  max-width: 720px;
+  padding: 60px 48px;
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 8px 20px rgba(0, 0, 0, 0.15),
+    0 20px 50px rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s;
+}
+.paper:hover {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 14px 30px rgba(0, 0, 0, 0.2),
+    0 30px 70px rgba(0, 0, 0, 0.15);
+}
+
+/* === کاغذ ساده (creamy) === */
+.paper-plain {
+  background-color: #F2E5CB;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(139, 105, 70, 0.08) 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(139, 105, 70, 0.06) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(139, 105, 70, 0.04) 0%, transparent 50%);
+}
+
+/* === کاغذ خط‌دار === */
+.paper-ruled {
+  background-color: #FAF3E3;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 36px,
+      rgba(80, 120, 180, 0.18) 36px,
+      rgba(80, 120, 180, 0.18) 37px
+    ),
+    radial-gradient(circle at 85% 15%, rgba(139, 105, 70, 0.07) 0%, transparent 30%);
+}
+.paper-ruled::before {
+  /* حاشیه سرخ */
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  right: 40px;
+  width: 1.5px;
+  background: rgba(200, 60, 60, 0.35);
+}
+
+/* === کاغذ شطرنجی === */
+.paper-graph {
+  background-color: #FAF7F0;
+  background-image:
+    linear-gradient(rgba(80, 140, 120, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 140, 120, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 10% 90%, rgba(139, 105, 70, 0.06) 0%, transparent 40%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+/* === کاغذ کرافت === */
+.paper-kraft {
+  background-color: #C9A875;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(60, 40, 20, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(60, 40, 20, 0.12) 0%, transparent 40%),
+    repeating-linear-gradient(45deg, transparent 0, transparent 8px, rgba(90, 60, 30, 0.04) 8px, rgba(90, 60, 30, 0.04) 9px);
+}
+
+/* === کاغذ لکه‌دار === */
+.paper-stained {
+  background-color: #F5E8C8;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(139, 90, 40, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 20% 70%, rgba(139, 90, 40, 0.12) 0%, transparent 20%),
+    radial-gradient(circle at 55% 45%, rgba(139, 90, 40, 0.06) 0%, transparent 40%);
+}
+
+/* === بافت دانه‌دار === */
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(80, 50, 30, 0.08) 1px, transparent 0);
+  background-size: 3px 3px;
+  pointer-events: none;
+  opacity: 0.6;
+  border-radius: inherit;
+}
+
+/* ===== لکه‌های چای ===== */
+.coffee-stain {
+  position: absolute;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 45% 45%, rgba(139, 90, 40, 0.18) 0%, rgba(139, 90, 40, 0.22) 60%, rgba(139, 90, 40, 0.05) 75%, transparent 80%);
+  pointer-events: none;
+  filter: blur(1px);
+  z-index: 1;
+}
+.coffee-stain::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 90, 40, 0.25);
+  filter: blur(0.5px);
+}
+
+/* ===== نوار چسب ===== */
+.tape {
+  position: absolute;
+  width: 70px;
+  height: 22px;
+  background: rgba(210, 190, 140, 0.75);
+  border-left: 1px dashed rgba(150, 130, 90, 0.5);
+  border-right: 1px dashed rgba(150, 130, 90, 0.5);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  transform: rotate(-3deg);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.tape:hover {
+  transform: rotate(-1deg) translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+.tape-tl { top: -10px; left: -16px; transform: rotate(-25deg); }
+.tape-tr { top: -10px; right: -16px; transform: rotate(25deg); }
+.tape-bl { bottom: -10px; left: -16px; transform: rotate(25deg); }
+.tape-br { bottom: -10px; right: -16px; transform: rotate(-25deg); }
+.tape-top { top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+.tape-mid { top: 50%; left: -20px; transform: translateY(-50%) rotate(-80deg); }
+
+/* ===== متن‌ها ===== */
+p {
+  font-size: clamp(16px, 2.3vw, 20px);
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 2.15;
+  font-weight: 400;
+}
+p.soft { color: var(--ink-brown); }
+p.handwritten {
+  font-family: 'Lalezar', cursive;
+  color: var(--ink-blue);
+  font-size: clamp(18px, 2.5vw, 22px);
+  line-height: 1.9;
+}
+p.whisper {
+  font-family: 'Lalezar', cursive;
+  color: var(--ink-brown);
+  font-size: 16px;
+  opacity: 0.85;
+  transform: rotate(-1.5deg);
+  display: inline-block;
+}
+
+.highlight {
+  background: linear-gradient(180deg, transparent 55%, rgba(200, 150, 60, 0.5) 55%);
+  padding: 0 6px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+/* ===== کارت‌های ساده ===== */
+.simple-card {
+  background: rgba(255, 250, 235, 0.6);
+  border: 1px dashed rgba(80, 50, 30, 0.2);
+  border-radius: 4px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  position: relative;
+}
+
+/* ===== پلاروید ===== */
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 30px;
+  padding: 50px 20px 30px;
+  position: relative;
+}
+
+.polaroid {
+  background: #FFFCF5;
+  padding: 14px 14px 56px 14px;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    0 8px 20px rgba(0, 0, 0, 0.2),
+    0 16px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-bounce), box-shadow 0.5s;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.polaroid:nth-child(1) { transform: rotate(-3deg); }
+.polaroid:nth-child(2) { transform: rotate(2deg); }
+.polaroid:nth-child(3) { transform: rotate(1.5deg); }
+.polaroid:nth-child(4) { transform: rotate(-2deg); }
+.polaroid:nth-child(5) { transform: rotate(3deg); }
+.polaroid:nth-child(6) { transform: rotate(-1.5deg); }
+.polaroid:nth-child(7) { transform: rotate(2.5deg); }
+.polaroid:nth-child(8) { transform: rotate(-2.5deg); }
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.08) translateY(-10px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 16px 40px rgba(0, 0, 0, 0.3),
+    0 30px 60px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 250, 230, 0.9), rgba(220, 200, 160, 0.9)),
+    linear-gradient(135deg, #F5E5C0, #D4B890);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(60px, 12vw, 100px);
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.15);
+}
+.polaroid-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.3), transparent 40%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 3px, rgba(0, 0, 0, 0.02) 3px, rgba(0, 0, 0, 0.02) 4px);
+  pointer-events: none;
+}
+
+.polaroid-caption {
+  font-family: 'Lalezar', cursive;
+  font-size: 16px;
+  color: var(--ink-brown);
+  text-align: center;
+  line-height: 1.7;
+  padding: 0 6px;
+}
+
+.polaroid-extra {
+  position: absolute;
+  inset: 14px 14px 56px 14px;
+  background: linear-gradient(135deg, rgba(250, 240, 220, 0.98), rgba(245, 230, 200, 0.98));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  font-family: 'Lalezar', cursive;
+  font-size: 15px;
+  color: var(--wine);
+  line-height: 2;
+  opacity: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 30px rgba(139, 90, 40, 0.1);
+  border-radius: 2px;
+}
+.polaroid.flipped .polaroid-extra {
+  opacity: 1;
+  transform: rotateY(0deg);
+  transition: opacity 0.5s 0.2s, transform 0.6s;
+}
+.polaroid.flipped .polaroid-photo,
+.polaroid.flipped .polaroid-caption {
+  opacity: 0;
+  transform: rotateY(-180deg);
+  transition: opacity 0.4s, transform 0.5s;
+}
+
+/* ===== استیکر ===== */
+.sticker {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--sticky-yellow);
+  border-radius: 4px;
+  font-family: 'Lalezar', cursive;
+  font-size: 20px;
+  color: var(--ink);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    0 6px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: rotate(-3deg);
+  position: relative;
+  margin: 10px 4px;
+  border: 1px solid rgba(180, 150, 60, 0.3);
+}
+.sticker::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 6px;
+  background: transparent;
+  border: 2px dashed rgba(200, 150, 60, 0.4);
+  pointer-events: none;
+}
+.sticker.wine { background: #B8405A; color: #FFF9F0; }
+.sticker.mint { background: var(--sticky-mint); }
+.sticker.pink { background: var(--sticky-pink); }
+.sticker.purple { background: var(--sticky-purple); color: #FFF9F0; }
+
+/* ===== استیکی نوت (برگه چسبان) ===== */
+.sticky-note {
+  padding: 30px 26px;
+  position: relative;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 20px rgba(0, 0, 0, 0.18),
+    0 16px 40px rgba(0, 0, 0, 0.08);
+  transform: rotate(-2deg);
+  margin: 30px 0;
+  font-family: 'Lalezar', cursive;
+  font-size: 19px;
+  line-height: 2;
+  color: var(--ink);
+  transition: transform 0.4s var(--ease-bounce);
+}
+.sticky-note:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.sticky-note::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.15));
+  box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+.sticky-yellow { background: var(--sticky-yellow); }
+.sticky-pink { background: var(--sticky-pink); transform: rotate(2deg); }
+.sticky-mint { background: var(--sticky-mint); transform: rotate(-1.5deg); }
+
+/* ===== پین (سنجاق) ===== */
+.pin {
+  position: absolute;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FF6B6B, #B8405A 60%, #7A2233 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.3) inset;
+  z-index: 6;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.pin::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transform: translate(-30%, -30%);
+}
+
+/* ===== نقل‌قول‌ها ===== */
+.quote-card {
+  background: linear-gradient(135deg, rgba(255, 250, 235, 0.95), rgba(250, 240, 220, 0.95));
+  border: 1px solid rgba(180, 150, 60, 0.3);
+  border-radius: 4px;
+  padding: 36px 32px;
+  position: relative;
+  margin: 30px 0;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 20px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-bounce), box-shadow 0.4s;
+  transform-origin: center;
+  overflow: hidden;
+}
+.quote-card:nth-child(1) { transform: rotate(-1deg); }
+.quote-card:nth-child(2) { transform: rotate(1.5deg); }
+.quote-card:nth-child(3) { transform: rotate(-0.5deg); }
+.quote-card:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 14px 30px rgba(0, 0, 0, 0.2);
+}
+.quote-card::before {
+  content: '"';
+  position: absolute;
+  top: -20px; right: 10px;
+  font-size: 120px;
+  color: rgba(180, 150, 60, 0.25);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+.quote-text {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: clamp(20px, 3vw, 26px);
+  color: var(--ink);
+  line-height: 2.2;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.quote-author {
+  font-family: 'Lalezar', cursive;
+  font-size: 15px;
+  color: var(--ink-brown);
+  text-align: center;
+  margin-top: 16px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+.quote-reveal {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(180, 150, 60, 0.4);
+  font-family: 'Lalezar', cursive;
+  font-size: 15px;
+  color: var(--wine);
+  text-align: center;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s var(--ease-out), opacity 0.4s, margin 0.3s, padding 0.3s;
+  line-height: 1.9;
+}
+.quote-card.flipped .quote-reveal {
+  max-height: 120px;
+  opacity: 1;
+}
+
+/* ===== فنجون چای (SVG) ===== */
+.tea-container {
+  text-align: center;
+  padding: 30px 0;
+  position: relative;
+}
+.tea-scene {
+  width: min(300px, 70vw);
+  margin: 20px auto;
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-bounce);
+  filter: drop-shadow(0 10px 30px rgba(80, 40, 20, 0.35));
+  will-change: transform;
+  position: relative;
+  display: inline-block;
+}
+.tea-scene:hover { transform: scale(1.08) rotate(-2deg); }
+.tea-scene.steaming { transform: scale(1.12); }
+
+.tea-svg { width: 100%; height: auto; overflow: visible; }
+
+.cup-body {
+  fill: url(#cupGradient);
+  stroke: #4A3020;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.cup-rim {
+  fill: #FFF9F0;
+  stroke: #4A3020;
+  stroke-width: 3;
+}
+.cup-handle {
+  fill: none;
+  stroke: #4A3020;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.saucer {
+  fill: #F5E6D3;
+  stroke: #4A3020;
+  stroke-width: 3;
+}
+.cup-decor {
+  fill: none;
+  stroke: rgba(180, 130, 60, 0.6);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 4 5;
+}
+.steam {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: blur(2.5px);
+  transform-origin: center;
+  animation: steamRise 3.8s ease-in-out infinite;
+}
+.steam:nth-child(1) { animation-delay: 0s; }
+.steam:nth-child(2) { animation-delay: 1.2s; }
+.steam:nth-child(3) { animation-delay: 2.4s; }
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(12px) scaleY(0.5); }
+  20% { opacity: 0.95; }
+  60% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-55px) scaleY(1.5); }
+}
+.tea-scene.steaming .steam {
+  animation-duration: 1.1s;
+  stroke: rgba(255, 255, 255, 1);
+  stroke-width: 5.5;
+}
+.tea-message {
+  margin-top: 20px;
+  font-family: 'Lalezar', cursive;
+  font-size: 18px;
+  color: var(--wine);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s, transform 0.6s;
+  min-height: 30px;
+  line-height: 1.8;
+}
+.tea-message.show { opacity: 1; transform: translateY(0); }
+
+/* ===== قوانین (لیست دست‌نویس) ===== */
+.rules-paper {
+  position: relative;
+}
+.rules-title {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: clamp(26px, 4vw, 34px);
+  color: var(--wine);
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.8;
+  display: block;
+}
+.rules-title::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--wine), var(--gold));
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.rule-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(80, 50, 30, 0.25);
+  font-family: 'Lalezar', cursive;
+  font-size: 19px;
+  line-height: 1.9;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  cursor: pointer;
+}
+.rule-item.visible { opacity: 1; transform: translateX(0); }
+.rule-item:last-child { border-bottom: none; }
+
+.rule-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--wine);
+  color: var(--wine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Lalezar', cursive;
+  transition: all 0.4s var(--ease-bounce);
+  background: transparent;
+}
+.rule-item:hover .rule-num {
+  background: var(--wine);
+  color: #FFF9F0;
+  transform: scale(1.15) rotate(-10deg);
+}
+.rule-text { flex: 1; padding-top: 4px; color: var(--ink); }
+.rule-note {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-brown);
+  margin-top: 6px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ===== امضا ===== */
+.signature-block {
+  text-align: center;
+  padding: 30px 0;
+  position: relative;
+}
+.signature-name {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: clamp(36px, 7vw, 52px);
+  color: var(--wine);
+  line-height: 1.8;
+  margin-bottom: 8px;
+  display: inline-block;
+  position: relative;
+}
+.signature-name::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: -10px;
+  right: -10px;
+  height: 12px;
+  background: radial-gradient(ellipse, rgba(180, 130, 60, 0.3), transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.signature-note {
+  font-family: 'Lalezar', cursive;
+  font-size: 16px;
+  color: var(--ink-brown);
+  font-style: italic;
+  margin-bottom: 24px;
+}
+.wax-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #D44050, #8B2030 60%, #5A1020 100%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.4);
+  color: #FFF9F0;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 20px auto;
+  position: relative;
+  animation: sealPulse 3.5s ease-in-out infinite;
+}
+.wax-seal::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.4);
+}
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.08) rotate(3deg); }
+}
+.witness-line {
+  font-family: 'Lalezar', cursive;
+  font-size: 16px;
+  color: var(--ink-brown);
+  line-height: 2;
+  margin-top: 20px;
+}
+
+/* ===== دکمه‌های پایانی (مهر/استیکر) ===== */
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.action-btn {
+  position: relative;
+  padding: 16px 28px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Lalezar', cursive;
+  font-size: 17px;
+  color: #FFF9F0;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-bounce), box-shadow 0.4s;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.25),
+    0 8px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.action-btn::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+.action-btn:hover {
+  transform: translateY(-4px) rotate(-1.5deg) scale(1.04);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.action-btn:active { transform: scale(0.96); }
+.action-btn-1 { background: linear-gradient(135deg, #B8405A, #7A2233); }
+.action-btn-2 { background: linear-gradient(135deg, #8B6FB8, #5A4080); }
+.action-btn-3 { background: linear-gradient(135deg, #C9A020, #8B6B10); }
+
+.action-message {
+  margin-top: 26px;
+  padding: 18px 26px;
+  font-family: 'Lalezar', cursive;
+  font-size: 18px;
+  color: var(--wine);
+  line-height: 2;
+  background: linear-gradient(135deg, rgba(245, 226, 158, 0.6), rgba(245, 200, 208, 0.6));
+  border-radius: 6px;
+  border: 1px dashed rgba(180, 130, 60, 0.5);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  transition: opacity 0.5s var(--ease-bounce), transform 0.5s var(--ease-bounce);
+  min-height: 60px;
+}
+.action-message.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== انیمیشن ورودی متن ===== */
+.word-reveal span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px) rotate(-2deg);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i) * 0.04s);
+}
+.word-reveal.visible span {
+  opacity: 1;
+  transform: translateY(0) rotate(0);
+}
+
+/* ===== دست‌خط / doodle ===== */
+.doodle {
+  display: inline-block;
+  vertical-align: middle;
+}
+.doodle-arrow {
+  width: 60px;
+  height: 30px;
+  margin: 0 10px;
+  opacity: 0.7;
+}
+.doodle-heart {
+  width: 40px;
+  height: 40px;
+  margin: 0 6px;
+}
+.doodle-star {
+  width: 30px;
+  height: 30px;
+  margin: 0 6px;
+  animation: starSpin 8s linear infinite;
+}
+@keyframes starSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== ریویل ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Canvas ===== */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.6;
+}
+
+/* ===== موبایل ===== */
+@media (max-width: 720px) {
+  .paper { padding: 40px 24px; }
+  .paper-ruled::before { right: 20px; }
+  .polaroids { grid-template-columns: 1fr; gap: 40px; }
+  .page:first-child { padding-top: 60px; }
+  .music-charm { width: 46px; height: 46px; top: 16px; left: 16px; font-size: 20px; }
+  p { font-size: 16px; }
+  .sticky-note { padding: 24px 20px; font-size: 17px; }
+  .rule-item { font-size: 17px; }
+  .action-btn { font-size: 15px; padding: 14px 22px; }
+  .cover-title { font-size: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- نوار پیشرفت -->
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- دکمه موزیک -->
+<button class="music-charm" id="musicBtn" aria-label="موسیقی">♪</button>
+
+<!-- کاور دفترچه -->
+<div class="diary-cover" id="cover">
+  <div class="cover-book">
+    <div class="cover-front">
+      <div class="cover-ribbon"></div>
+      <div class="cover-title">سحر</div>
+      <div class="cover-sub">یه دفترچه خاطره</div>
+      <div class="cover-hint">بزن تا باز شه 👆</div>
+    </div>
+    <div class="cover-edge"></div>
+  </div>
+</div>
+
+<!-- محتوای دفترچه -->
+<main class="diary" id="diary">
+
+  <!-- ===== صفحه ۱: آشنایی ===== -->
+  <section class="page">
+    <div class="paper paper-ruled" style="position: relative;">
+      <div class="coffee-stain" style="top: 20px; left: -30px; width: 100px; height: 100px;"></div>
+      <div class="coffee-stain" style="bottom: 40px; right: 30px; width: 70px; height: 70px;"></div>
+
+      <p class="word-reveal">سحر، می‌دونی اولین بار کجا دیدمت؟</p>
+      <p class="word-reveal"><span class="sticker wine">جنگ بود 😐</span></p>
+      <p class="word-reveal">رفته بودم ترمینال جنوب که بلیط بگیرم و برگردم شهرمون.</p>
+      <p class="word-reveal">تو منو از قبل توی دانشکده دیده بودی.</p>
+      <p class="word-reveal">اومدی جلو، با یه لحن مهربون و معصومانه پرسیدی:</p>
+      <p class="word-reveal handwritten" style="font-size: clamp(20px, 3vw, 26px); color: var(--wine); margin: 24px 0;">«شما الهیات هستین؟»</p>
+      <p class="word-reveal">و من؟ من یه نگاه به تو کردم و گفتم <span class="highlight">«آره»</span> و تمام.</p>
+      <p class="word-reveal">حتی نپرسیدم تو کی هستی. آفرین به من 🤣 از بس خسته بودم.</p>
+
+      <p class="word-reveal whisper" style="margin-top: 30px; transform: rotate(-2deg);">
+        <svg class="doodle doodle-arrow" viewBox="0 0 60 30" fill="none">
+          <path d="M2 15 Q20 5 40 15 T58 15" stroke="#4A3020" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 10 L58 15 L50 20" stroke="#4A3020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        و بعداً فهمیدم این «آره»ی خشک و خالی، چه اتفاق قشنگی شد 🥹
+      </p>
+
+      <!-- پلاروید خالی به عنوان تزئین -->
+      <div class="polaroid" style="position: absolute; bottom: -30px; left: -20px; width: 130px; padding: 8px 8px 30px 8px; transform: rotate(-8deg); cursor: default;">
+        <div class="polaroid-photo" style="font-size: 40px;">🚌</div>
+        <div class="polaroid-caption" style="font-size: 12px;">ترمینال جنوب</div>
+        <div class="tape tape-top" style="width: 50px; height: 14px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحه ۲: عزیزم ===== -->
+  <section class="page">
+    <div class="paper paper-graph" style="position: relative;">
+      <div class="tape tape-tl"></div>
+      <div class="tape tape-br"></div>
+
+      <p class="word-reveal">بعداً تو گروه‌های دانشگاه بیشتر آشنا شدیم. بعد توی دفتر انجمن. و بعد...</p>
+      <p class="word-reveal">و بعدش دیگه تموم شد. دیگه از زندگیم نرفتی 😅</p>
+
+      <div class="sticky-note sticky-yellow">
+        سحر عزیزم،<br>
+        خودت شاید متوجه نباشی که چقدر برام عزیزی،<br>
+        ولی بزار من از زبون خودم واست بگم.
+      </div>
+
+      <p class="word-reveal handwritten" style="transform: rotate(1.5deg); display: inline-block;">
+        سحر، فدات شم والا 🥹💜
+      </p>
+
+      <div style="text-align: center; margin: 20px 0;">
+        <svg class="doodle doodle-heart" viewBox="0 0 40 40" fill="none">
+          <path d="M20 35 C8 25 4 16 8 10 C12 4 20 8 20 14 C20 8 28 4 32 10 C36 16 32 25 20 35 Z" stroke="#7A2233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(180, 80, 100, 0.2)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحه ۳: خاص ===== -->
+  <section class="page">
+    <div class="paper paper-kraft" style="position: relative;">
+      <div class="pin" style="left: 30%;"></div>
+      <div class="pin" style="left: 70%; top: -6px;"></div>
+
+      <p class="word-reveal">راستش سحر ببین اگه من بهت بگم خیلی خاصی، واقعاً شاید کلیشه‌ای به نظر بیاد این جمله.</p>
+      <p class="word-reveal">می‌خوام درک کنی که اونقدر خاصی که خود <span class="highlight">«خاص بودن»</span> هم واسه توصیف تو کافی نیست.</p>
+      <p class="word-reveal handwritten" style="text-align: center; margin: 24px 0; color: var(--wine); font-size: clamp(20px, 3vw, 26px);">
+        قربون شکل ماهت بشم 🥹
+      </p>
+
+      <div style="text-align: center; margin: 30px 0 10px;">
+        <svg class="doodle doodle-star" viewBox="0 0 30 30" fill="none">
+          <path d="M15 3 L18 12 L27 12 L20 18 L23 27 L15 21 L7 27 L10 18 L3 12 L12 12 Z" stroke="#B08030" stroke-width="2" stroke-linejoin="round" fill="rgba(200, 150, 60, 0.3)"/>
+        </svg>
+      </div>
+
+      <!-- نقل قول‌ها -->
+      <div class="quote-card">
+        <div class="quote-text">«هر که به سحر خیره شود، دیگر به غروب نگاه نخواهد کرد.»</div>
+        <div class="quote-author">— فردریش نیچه</div>
+        <div class="quote-reveal">پ.ن: نیچه اینو نگفته. ولی اگه می‌دیدت، حتماً می‌گفت 🤷</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">«سحر پدیده‌ای است که عقل در توصیفش حیران می‌ماند.»</div>
+        <div class="quote-author">— ایمانوئل کانت</div>
+        <div class="quote-reveal">پ.ن ۲: کانت هم نگفته. ولی باز هم حق داشت 😐</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">«تو مرا جان و جهانی، چه کنم جان و جهان را»</div>
+        <div class="quote-author">— مولانا</div>
+        <div class="quote-reveal">این یکی رو واقعاً گفته. و من واقعاً حسش می‌کنم 💛</div>
+      </div>
+
+      <p class="whisper" style="text-align: center; margin-top: 20px;">(روی هر کدوم بزن تا پ.نش بیاد 😉)</p>
+    </div>
+  </section>
+
+  <!-- ===== صفحه ۴: جزئیات ===== -->
+  <section class="page">
+    <div class="paper paper-plain" style="position: relative;">
+      <div class="coffee-stain" style="top: -30px; right: -40px; width: 140px; height: 140px;"></div>
+
+      <p class="word-reveal">تا حالا دقت کردی وقتی می‌خندی من چطور تمام جزئیات چهرتو بهش متمرکز می‌شم و لبخند می‌زنم؟</p>
+      <p class="word-reveal soft">از مدل چشمای قهوه‌ایت، از اون ابروهای پهنت و از اون چونه‌ی بامزه‌ت گرفته تا حالت موهات و اون شلوار و کفشی که می‌پوشی و اون شیرازی و متین صحبت کردنت.</p>
+
+      <div class="polaroids">
+        <div class="polaroid" data-extra="و من هر بار از خودم می‌پرسم: این دختر چرا انقدر قشنگه؟ 🥹 قربون اون چشمای قهوه‌ایت برم 💜">
+          <div class="polaroid-photo">👀</div>
+          <div class="polaroid-caption">چشمای قهوه‌ای</div>
+          <div class="polaroid-extra"></div>
+          <div class="tape tape-top" style="width: 60px; height: 18px;"></div>
+        </div>
+
+        <div class="polaroid" data-extra="آخه یکی به من بگه این ابروها رو با چی کشیدن؟ 🥺 قربونشون برم.">
+          <div class="polaroid-photo">😌</div>
+          <div class="polaroid-caption">ابروهای پهن</div>
+          <div class="polaroid-extra"></div>
+          <div class="tape tape-top" style="width: 55px; height: 16px; transform: translateX(-50%) rotate(4deg);"></div>
+        </div>
+
+        <div class="polaroid" data-extra="سحر، این چونه‌ت یه چیزیه که من نمی‌تونم توصیفش کنم. فقط می‌تونم بگم قربونش برم 🥹">
+          <div class="polaroid-photo">🥰</div>
+          <div class="polaroid-caption">چونه‌ی بامزه</div>
+          <div class="polaroid-extra"></div>
+        </div>
+
+        <div class="polaroid" data-extra="اون قهوه‌ای روشن، انگار یه چیزی توی دلم رو روشن می‌کنه هر بار که می‌بینمش 🥺">
+          <div class="polaroid-photo">☕</div>
+          <div class="polaroid-caption">موهات</div>
+          <div class="polaroid-extra"></div>
+          <div class="tape tape-tl" style="width: 45px; height: 14px;"></div>
+        </div>
+
+        <div class="polaroid" data-extra="سلیقه‌ت خفنه. هر بار یه چیزی می‌پوشی و من می‌گم «این دیگه چیه، چرا انقدر قشنگه» 😭💜">
+          <div class="polaroid-photo">👟</div>
+          <div class="polaroid-caption">شلوار و کفش</div>
+          <div class="polaroid-extra"></div>
+        </div>
+
+        <div class="polaroid" data-extra="سحر، این متانت توی حرف زدنت با اون ته‌لهجه‌ی ناز شیرازی، دیگه واقعاً ظالمانه‌ست 🥹">
+          <div class="polaroid-photo">🗣️</div>
+          <div class="polaroid-caption">شیرازی و متین</div>
+          <div class="polaroid-extra"></div>
+          <div class="tape tape-tr" style="width: 55px; height: 16px;"></div>
+        </div>
+
+        <div class="polaroid" data-extra="اون لحظه، من از اون نگرانیت سکته‌ی قلبی کرده بودم 😭🥹 سحر فدات شم که انقدر به فکرمی.">
+          <div class="polaroid-photo">🤲</div>
+          <div class="polaroid-caption">دستت رو گاز گرفتی</div>
+          <div class="polaroid-extra"></div>
+        </div>
+
+        <div class="polaroid" data-extra="آخه سحر، لیوان؟ 🤣 قربونت برم، تو حتی لیوان دزدیت هم بامزه‌ست.">
+          <div class="polaroid-photo">🥤</div>
+          <div class="polaroid-caption">لیوان دزدی سلف</div>
+          <div class="polaroid-extra"></div>
+          <div class="tape tape-top" style="width: 50px; height: 15px; transform: translateX(-50%) rotate(-5deg);"></div>
+        </div>
+
+        <div class="polaroid" data-extra="من هنوز نمی‌دونم چی به چیه ولی هر بار یادم میاد می‌خندم. سحر، تو یه چیزایی می‌گی که من فقط می‌تونم بخندم و بگم قربونت برم 😂💜">
+          <div class="polaroid-photo">😤</div>
+          <div class="polaroid-caption">«دیوث نو ۱۵۰۰»</div>
+          <div class="polaroid-extra"></div>
+        </div>
+
+        <div class="polaroid" data-extra="سحر، به جون خودم از دور داشتم می‌مردم از خنده 😂 یه چیزی توی این جسارتت هست که... خب، تحسینش می‌کنم 💜">
+          <div class="polaroid-photo">🤗</div>
+          <div class="polaroid-caption">آیسودا رو بغل کردی</div>
+          <div class="polaroid-extra"></div>
+        </div>
+
+        <div class="polaroid" data-extra="سلیقه‌ت خفنه، سحر. واقعاً. من که همیشه از دیدن اکسسوری‌هات ذوق می‌کنم 🥹💜">
+          <div class="polaroid-photo">💍</div>
+          <div class="polaroid-caption">سلیقت توی اکسسوری</div>
+          <div class="polaroid-extra"></div>
+        </div>
+
+        <div class="polaroid" data-extra="حتی مدل غذا خوردنت سحر! 😅 این دیگه خودش یه هنره. قربون اون دستای هنرمندت برم 💜">
+          <div class="polaroid-photo">🍽️</div>
+          <div class="polaroid-caption">مدل غذا خوردن</div>
+          <div class="polaroid-extra"></div>
+        </div>
+      </div>
+
+      <p class="whisper" style="text-align: center; margin-top: 10px;">(روی هر عکس بزن تا یه چیزی بگم 🥺)</p>
+    </div>
+  </section>
+
+  <!-- ===== صفحه ۵: چای ===== -->
+  <section class="page">
+    <div class="paper paper-stained" style="position: relative;">
+      <div class="coffee-stain" style="top: 40px; left: 20px; width: 160px; height: 160px;"></div>
+      <div class="coffee-stain" style="bottom: 60px; right: 30px; width: 120px; height: 120px;"></div>
+      <div class="coffee-stain" style="top: 50%; left: 50%; width: 80px; height: 80px; opacity: 0.5;"></div>
+
+      <p class="word-reveal">و می‌دونی خفن‌ترین اتفاقی که افتاد چی بود؟</p>
+      <p class="word-reveal">تو دفتر انجمن واسم چای ریختی. من گفتم نمی‌خورم.</p>
+      <p class="word-reveal soft">با اون لحن و حالت زنونه و مهربانانت گفتی:</p>
+
+      <div class="tea-container">
+        <div class="tea-scene" id="teaScene">
+          <svg viewBox="0 0 320 280" class="tea-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cupGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF8"/>
+                <stop offset="50%" stop-color="#FFF4E0"/>
+                <stop offset="100%" stop-color="#F5E0C0"/>
+              </linearGradient>
+            </defs>
+
+            <path class="steam" d="M130 100 Q120 70 135 45 Q150 20 135 -10" />
+            <path class="steam" d="M160 100 Q150 70 165 45 Q180 20 165 -10" />
+            <path class="steam" d="M190 100 Q180 70 195 45 Q210 20 195 -10" />
+
+            <ellipse class="saucer" cx="160" cy="240" rx="120" ry="14" />
+            <path class="cup-handle" d="M250 145 Q300 145 300 185 Q300 225 250 220" />
+            <path class="cup-body" d="M75 115 L100 220 Q160 245 220 220 L245 115 Z" />
+            <path class="cup-decor" d="M110 150 Q160 165 210 150" />
+            <path class="cup-decor" d="M115 175 Q160 188 205 175" />
+            <ellipse class="cup-rim" cx="160" cy="115" rx="85" ry="14" />
+            <ellipse cx="160" cy="117" rx="76" ry="10" fill="#C89B6E" opacity="0.92" />
+          </svg>
+        </div>
+        <div class="tea-message" id="teaMessage">☕ روی فنجون بزن...</div>
+      </div>
+
+      <p class="word-reveal handwritten" style="text-align: center; font-size: clamp(20px, 3vw, 26px); color: var(--wine); margin: 24px 0; line-height: 2.2;">
+        «حالا یه چای از دست من بخور»
+      </p>
+
+      <p class="word-reveal">و من اونجا حس کردم <span class="highlight">خوشبخت‌ترین آدم دنیام</span> که تو دوستمی.</p>
+      <p class="word-reveal soft">سحر، تو با یه «چای از دست من بخور» یه چیزایی رو توی من زنده کردی که فکر می‌کردم مردن 🥹💜</p>
+    </div>
+  </section>
+
+  <!-- ===== صفحه ۶: قوانین ===== -->
+  <section class="page">
+    <div class="paper paper-ruled rules-paper" style="position: relative;">
+      <div class="tape tape-tl"></div>
+      <div class="tape tape-tr"></div>
+      <div class="coffee-stain" style="bottom: 20px; left: -30px; width: 100px; height: 100px;"></div>
+
+      <p class="word-reveal">این متن رو هر چقدر بنویسم کم نوشتم.</p>
+      <p class="word-reveal">نمی‌تونم همه چی رو به نگارش در بیارم چون بعضیاش واقعاً خارج از توان منه.</p>
+
+      <div class="sticky-note sticky-mint" style="transform: rotate(1.5deg); margin: 30px auto;">
+        ولی خواهش می‌کنم...
+      </div>
+
+      <div class="rules-list">
+        <div class="rule-item">
+          <div class="rule-num">۱</div>
+          <div class="rule-text">همیشه همین‌قدر خفن باش.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">۲</div>
+          <div class="rule-text">همیشه همین‌قدر دوست‌داشتنی باش.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">۳</div>
+          <div class="rule-text">همیشه عکس پروفایل بذار.<span class="rule-note">(ولی بدون فیلتر 🤣)</span></div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">۴</div>
+          <div class="rule-text">همیشه مقنعه بپوش.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">۵</div>
+          <div class="rule-text">همیشه شیرازی حرف بزن.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">۶</div>
+          <div class="rule-text">همیشه نفر سوم کلاستون شو.<span class="rule-note">(وای من که درس نخوندم 🤣)</span></div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">۷</div>
+          <div class="rule-text">همیشه آدم باش. 😭🤣</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحه ۷: امضا ===== -->
+  <section class="page">
+    <div class="paper paper-plain" style="position: relative;">
+      <div class="coffee-stain" style="top: -20px; right: -30px; width: 120px; height: 120px;"></div>
+
+      <p class="word-reveal handwritten" style="text-align: center; font-size: clamp(20px, 3vw, 26px); color: var(--wine); line-height: 2.2;">
+        سحر جونم 🥹💜
+      </p>
+
+      <p class="word-reveal">خدا نکنه یه روز نباشی. قربون اون دل مهربونت برم.</p>
+
+      <div class="signature-block reveal">
+        <div class="signature-name">آرتمیس</div>
+        <div class="signature-note">(که سحر شریفی صداش می‌کنه 🤣)</div>
+        <div class="wax-seal">آ</div>
+        <div class="witness-line">
+          شاهد: هیچ‌کس.<br>
+          چون کسی نفهمید من چرا انقدر خوشحالم 🍊
+        </div>
+      </div>
+
+      <p class="whisper" style="text-align: center; margin-top: 30px;">
+        پ.ن: اگه تا اینجا خوندی، یعنی واقعاً دوستمی 🥺<br>
+        پ.ن ۲: لیوان سلف رو پس بده 🤣
+      </p>
+
+      <div class="final-actions">
+        <button class="action-btn action-btn-1" data-group="1">
+          <span>🎁</span> سورپرایز
+        </button>
+        <button class="action-btn action-btn-2" data-group="2">
+          <span>💜</span> قربون صدقه
+        </button>
+        <button class="action-btn action-btn-3" data-group="3">
+          <span>🥹</span> یادت باشه
+        </button>
+      </div>
+
+      <div class="action-message" id="actionMessage"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Canvas -->
+<canvas id="particles"></canvas>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ========== ۱) باز شدن دفترچه ========== */
+const cover = $('#cover');
+const diary = $('#diary');
+
+cover.addEventListener('click', () => {
+  cover.classList.add('opened');
+  diary.classList.add('revealed');
+  setTimeout(() => {
+    cover.style.display = 'none';
+  }, 1000);
+  setTimeout(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 500);
+});
+
+/* ========== ۲) نوار پیشرفت ========== */
+const progressBar = $('#progressBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progressBar.style.width = pct + '%';
+}, { passive: true });
+
+/* ========== ۳) Word reveal ========== */
+$$('.word-reveal').forEach((p) => {
+  const text = p.textContent;
+  const parts = text.split(/(\s+)/);
+  p.innerHTML = '';
+  let wordIdx = 0;
+  parts.forEach((part) => {
+    if (part.trim() === '') {
+      p.appendChild(document.createTextNode(part));
+    } else {
+      const span = document.createElement('span');
+      span.textContent = part;
+      span.style.setProperty('--i', wordIdx++);
+      p.appendChild(span);
+    }
+  });
+});
+
+/* ========== ۴) IntersectionObserver ========== */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
+
+$$('.word-reveal, .reveal, .rule-item').forEach((el) => {
+  revealObs.observe(el);
+});
+
+/* ========== ۵) پلارویدها ========== */
+$$('.polaroid').forEach((pol) => {
+  const extra = pol.querySelector('.polaroid-extra');
+  const extraText = pol.dataset.extra;
+  if (extra && extraText) extra.textContent = extraText;
+
+  pol.addEventListener('click', (e) => {
+    pol.classList.toggle('flipped');
+    if (pol.classList.contains('flipped')) {
+      spawnHearts(e.clientX, e.clientY, 8, ['💜', '🥹', '🥺', '🥰']);
+    }
+  });
+});
+
+/* ========== ۶) نقل‌قول‌ها ========== */
+$$('.quote-card').forEach((card) => {
+  card.addEventListener('click', (e) => {
+    card.classList.toggle('flipped');
+    if (card.classList.contains('flipped')) {
+      spawnHearts(e.clientX, e.clientY, 6, ['✨', '⭐', '🌟']);
+    }
+  });
+});
+
+/* ========== ۷) فنجون چای ========== */
+const teaScene = $('#teaScene');
+const teaMessage = $('#teaMessage');
+let teaClicks = 0;
+const teaMessages = [
+  '☕ سحر، این چایی رو از دست تو خوردم و یادم نمی‌ره 🥹',
+  '☕ حالا که فکر می‌کنم، اون چایی بهترین چایی عمرم بود 💜',
+  '☕ قربون اون دستای مهربونت برم که چایی ریختن 🥺',
+  '☕ سحر، بازم چایی مهمون من! 😄',
+  '☕ وای یادش بخیر... خوشبخت‌ترین آدم دنیا بودم اون لحظه 😭'
+];
+
+teaScene.addEventListener('click', (e) => {
+  teaScene.classList.add('steaming');
+  setTimeout(() => teaScene.classList.remove('steaming'), 2000);
+  teaMessage.textContent = teaMessages[teaClicks % teaMessages.length];
+  teaMessage.classList.add('show');
+  teaClicks++;
+
+  spawnHearts(e.clientX, e.clientY, 10, ['☕', '💜', '🤍', '🥹']);
+
+  if (music.ctx && music.ctx.state === 'running') {
+    playNote(true);
+  }
+});
+
+/* ========== ۸) دکمه‌های پایانی ========== */
+const actionGroups = {
+  1: [
+    '🍊 سحر، تو بهترین اتفاق زندگیمی 🥹',
+    '💛 می‌دونی چیه؟ حتی اگه دنیا تموم بشه، بازم تو رو دارم 💜',
+    '☕ یه چای دیگه مهمون من! 🥰',
+    '✨ مرسی که هستی. همین. همین کافیه 🥺',
+    '🌟 سحر، تو یه هدیه‌ی آسمونی هستی 💜',
+    '🤍 من هر روز که بیدار می‌شم، بابت داشتن تو خدا رو شکر می‌کنم 🥹',
+    '🍊 سحر، فدات شم والا 🥹'
+  ],
+  2: [
+    '💜 سحر فدات شم والا 🥹',
+    '💜 قربون شکل ماهت بشم 🥺',
+    '💜 قربونت برم، تو چی هستی اصلاً؟ 😭',
+    '💜 فدای اون چشمای قهوه‌ایت 🥹',
+    '💜 خدا نکنه یه روز نباشی 💜',
+    '💜 سحر، تو بهترین اتفاق زندگیمی 🥰',
+    '💜 قربون اون دستای هنرمندت برم 🥹',
+    '💜 سحر، تو چرا اینقدر قشنگی؟ 🥺',
+    '💜 فدای اون لحن شیرازی‌ت بشم 💜',
+    '💜 قربون اون دل مهربونت برم 🥹',
+    '💜 سحر، اگه یه روزی نباشی من چی کار کنم؟ 😭',
+    '💜 فدای اون خنده‌هات بشم 🥹'
+  ],
+  3: [
+    '🥹 یادت باشه: همیشه همین‌قدر خفن باش.',
+    '🥹 یادت باشه: همیشه عکس پروفایل بذار (بدون فیلتر 🤣)',
+    '🥹 یادت باشه: همیشه شیرازی حرف بزن.',
+    '🥹 یادت باشه: همیشه آدم باش 😭',
+    '🥹 یادت باشه: من همیشه اینجام 💜',
+    '🥹 یادت باشه: لیوان سلف رو پس بده 🤣',
+    '🥹 یادت باشه: همیشه همین‌قدر دوست‌داشتنی باش.',
+    '🥹 یادت باشه: قربون شکل ماهت بشم 🥺'
+  ]
+};
+const actionState = { 1: 0, 2: 0, 3: 0 };
+const actionMsg = $('#actionMessage');
+
+$$('.action-btn').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    const group = btn.dataset.group;
+    const list = shuffle(actionGroups[group]);
+    const idx = actionState[group] % list.length;
+    actionState[group]++;
+
+    actionMsg.textContent = list[idx];
+    actionMsg.classList.add('show');
+    spawnHearts(e.clientX, e.clientY, 12);
+
+    if (music.ctx && music.ctx.state === 'running') {
+      playNote(true);
+    }
+  });
+});
+
+/* ========== ۹) انفجار قلب ========== */
+function spawnHearts(x, y, count = 12, emojis = ['❤️', '💛', '💜', '🧡', '🥹', '🥺', '✨']) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.textContent = pick(emojis);
+    el.style.cssText = `
+      position: fixed; left: ${x}px; top: ${y}px;
+      font-size: ${18 + Math.random() * 18}px;
+      pointer-events: none; z-index: 99999;
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+    `;
+    document.body.appendChild(el);
+
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+    const dist = 90 + Math.random() * 160;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+
+    el.animate([
+      { transform: 'translate(-50%, -50%) scale(0.3) rotate(0deg)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${(Math.random() - 0.5) * 360}deg)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(calc(-50% + ${dx * 1.3}px), calc(-50% + ${dy * 1.3 + 60}px)) scale(0.5) rotate(${(Math.random() - 0.5) * 720}deg)`, opacity: 0 }
+    ], {
+      duration: 1200 + Math.random() * 500,
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+    }).onfinish = () => el.remove();
+  }
+}
+
+/* ========== ۱۰) ذرات Canvas ========== */
+const canvas = $('#particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const DPR = window.devicePixelRatio || 1;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth * DPR;
+  canvas.height = window.innerHeight * DPR;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const EMOJIS = ['🤍', '🍊', '☕', '💛', '💜', '✨', '🥹', '🥺'];
+
+function spawnAmbientParticle() {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: window.innerHeight + 40,
+    vx: (Math.random() - 0.5) * 0.8,
+    vy: -(Math.random() * 1.3 + 0.5),
+    size: Math.random() * 20 + 14,
+    emoji: pick(EMOJIS),
+    alpha: Math.random() * 0.55 + 0.35,
+    rotation: (Math.random() - 0.5) * 0.8,
+    vRot: (Math.random() - 0.5) * 0.012,
+    life: 0,
+    maxLife: 700 + Math.random() * 500
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  if (particles.length < 28 && Math.random() < 0.05) spawnAmbientParticle();
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy -= 0.0018;
+    p.rotation += p.vRot;
+    p.life++;
+
+    const lifeRatio = p.life / p.maxLife;
+    const alpha = p.alpha * (1 - lifeRatio);
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.font = `${p.size}px "Vazirmatn", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(p.emoji, 0, 0);
+    ctx.restore();
+
+    if (p.y < -60 || p.life > p.maxLife) particles.splice(i, 1);
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ========== ۱۱) موسیقی چندلایه ========== */
+const music = {
+  ctx: null, master: null, reverb: null, playing: false, timers: []
+};
+
+const CHORDS = [
+  [174.61, 220.00, 261.63],
+  [196.00, 246.94, 293.66],
+  [220.00, 261.63, 329.63],
+  [130.81, 174.61, 196.00, 261.63]
+];
+let chordIdx = 0;
+
+const MELODY = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 1046.50];
+const BASS_NOTES = [43.65, 49.00, 55.00, 65.41];
+let bassIdx = 0;
+
+function createReverb(ctx, duration = 3.5) {
+  const convolver = ctx.createConvolver();
+  const rate = ctx.sampleRate;
+  const len = rate * duration;
+  const buf = ctx.createBuffer(2, len, rate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < len; i++) {
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+    }
+  }
+  convolver.buffer = buf;
+  return convolver;
+}
+
+function playChord() {
+  if (!music.ctx || music.ctx.state !== 'running') return;
+  const ctx = music.ctx;
+  const now = ctx.currentTime;
+  const chord = CHORDS[chordIdx % CHORDS.length];
+  chordIdx++;
+
+  chord.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+
+    osc.type = i === 0 ? 'sine' : (i === 1 ? 'triangle' : 'sine');
+    osc.frequency.value = freq;
+    osc.detune.value = (Math.random() - 0.5) * 10;
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(480, now);
+    filter.frequency.linearRampToValueAtTime(1600, now + 3.5);
+    filter.frequency.linearRampToValueAtTime(480, now + 7);
+    filter.Q.value = 1.6;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.10, now + 2.8);
+    gain.gain.setValueAtTime(0.10, now + 4.0);
+    gain.gain.linearRampToValueAtTime(0.0001, now + 7.5);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    if (panner) {
+      panner.pan.value = (i - 1) * 0.35;
+      gain.connect(panner);
+      panner.connect(music.master);
+      panner.connect(music.reverb);
+    } else {
+      gain.connect(music.master);
+      gain.connect(music.reverb);
+    }
+
+    osc.start(now);
+    osc.stop(now + 8);
+  });
+}
+
+function playBass() {
+  if (!music.ctx || music.ctx.state !== 'running') return;
+  const ctx = music.ctx;
+  const now = ctx.currentTime;
+  const freq = BASS_NOTES[bassIdx % BASS_NOTES.length];
+  bassIdx++;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  filter.type = 'lowpass';
+  filter.frequency.value = 240;
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.14, now + 0.5);
+  gain.gain.linearRampToValueAtTime(0.09, now + 3);
+  gain.gain.linearRampToValueAtTime(0.0001, now + 6);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(music.master);
+
+  osc.start(now);
+  osc.stop(now + 7);
+}
+
+function playNote(emphasis = false) {
+  if (!music.ctx || music.ctx.state !== 'running') return;
+  const ctx = music.ctx;
+  const now = ctx.currentTime;
+  const freq = pick(MELODY);
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  osc.detune.value = (Math.random() - 0.5) * 8;
+
+  const peak = emphasis ? 0.11 : 0.065;
+  const dur = emphasis ? 3.5 : 2.2;
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(peak, now + 0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+  osc.connect(gain);
+  if (panner) {
+    panner.pan.value = (Math.random() - 0.5) * 0.7;
+    gain.connect(panner);
+    panner.connect(music.master);
+    panner.connect(music.reverb);
+  } else {
+    gain.connect(music.master);
+    gain.connect(music.reverb);
+  }
+
+  osc.start(now);
+  osc.stop(now + dur + 0.5);
+}
+
+function playBell() {
+  if (!music.ctx || music.ctx.state !== 'running') return;
+  const ctx = music.ctx;
+  const now = ctx.currentTime;
+  const freq = pick(MELODY) * 2;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(0.045, now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+  osc.connect(gain);
+  if (panner) {
+    panner.pan.value = (Math.random() - 0.5) * 0.8;
+    gain.connect(panner);
+    panner.connect(music.reverb);
+  } else {
+    gain.connect(music.reverb);
+  }
+
+  osc.start(now);
+  osc.stop(now + 3.8);
+}
+
+function loopChord() { playChord(); music.timers.push(setTimeout(loopChord, 7500)); }
+function loopBass() { playBass(); music.timers.push(setTimeout(loopBass, 6500)); }
+function loopNote() { playNote(); music.timers.push(setTimeout(loopNote, 1400 + Math.random() * 2800)); }
+function loopBell() { if (Math.random() < 0.6) playBell(); music.timers.push(setTimeout(loopBell, 3500 + Math.random() * 4500)); }
+
+function initMusic() {
+  const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioContextCtor();
+  music.ctx = ctx;
+
+  const master = ctx.createGain();
+  master.gain.value = 0.0001;
+  master.gain.linearRampToValueAtTime(0.34, ctx.currentTime + 2.5);
+  master.connect(ctx.destination);
+  music.master = master;
+
+  const reverb = createReverb(ctx, 3.5);
+  const wet = ctx.createGain();
+  wet.gain.value = 0.55;
+  reverb.connect(wet);
+  wet.connect(master);
+  music.reverb = reverb;
+
+  music.playing = true;
+
+  loopChord();
+  setTimeout(loopBass, 2000);
+  setTimeout(loopNote, 1500);
+  setTimeout(loopBell, 4500);
+
+  document.addEventListener('mousemove', () => {
+    if (!music.ctx || music.ctx.state !== 'running') return;
+    if (Math.random() < 0.008) playNote();
+  });
+}
+
+function toggleMusic() {
+  const btn = $('#musicBtn');
+  if (!music.ctx) {
+    initMusic();
+    btn.classList.add('playing');
+    return;
+  }
+  if (music.ctx.state === 'running') {
+    music.ctx.suspend();
+    btn.classList.remove('playing');
+  } else {
+    music.ctx.resume();
+    btn.classList.add('playing');
+  }
+}
+$('#musicBtn').addEventListener('click', toggleMusic);
+
+document.addEventListener('click', (e) => {
+  if (!music.ctx || music.ctx.state !== 'running') return;
+  if (e.target.closest('button, .polaroid, .quote-card, .tea-scene, .action-btn, .rule-item')) return;
+  playNote(true);
+});
+
+let scrollThrottle = 0;
+window.addEventListener('scroll', () => {
+  if (!music.ctx || music.ctx.state !== 'running') return;
+  if (Date.now() - scrollThrottle < 800) return;
+  scrollThrottle = Date.now();
+  if (Math.random() < 0.3) playNote();
+}, { passive: true });
+
+/* ========== ۱۲) عنوان پویا ========== */
+const titles = ['سحر 🍊', 'سحر عزیزم 💜', 'فدات شم 🥹', 'قربون شکل ماهت 🥺', 'دوستت دارم 💛'];
+let titleIdx = 0;
+setInterval(() => {
+  document.title = titles[titleIdx % titles.length];
+  titleIdx++;
+}, 3500);
+
+</script>
+</body>
+</html>
