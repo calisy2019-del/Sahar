@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سحر 🍊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2E5CB; --paper-l:#FBF3E0; --ink:#1F1309; --ink-b:#4A3020; --ink-blue:#2A4A6B;
+  --wine:#7A2233; --wine-d:#4A1119; --gold:#B08030; --gold-l:#E0B860; --coffee:#8B5A2B;
+  --amber:#E08A2C; --leaf:#4A7A3A; --plum:#5A2E4A;
+  --ease:cubic-bezier(.16,1,.3,1); --bounce:cubic-bezier(.34,1.56,.64,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.02' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',sans-serif; background:#1a120b; color:var(--ink);
+  font-size:16px; line-height:1.9; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; position:relative;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:-4;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(255,200,120,.18), transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(120,60,30,.35), transparent 65%),
+    radial-gradient(ellipse at 10% 90%, rgba(60,30,60,.3), transparent 60%),
+    linear-gradient(170deg,#241a11 0%,#140d07 55%,#1e140c 100%);
+}
+body::after{
+  content:''; position:fixed; inset:0; z-index:-3; pointer-events:none; opacity:.35;
+  background-image:var(--grain); mix-blend-mode:overlay;
+}
+
+/* ===== نوار پیشرفت ===== */
+.progress-track{position:fixed; top:0; left:0; right:0; height:5px; background:rgba(0,0,0,.35); z-index:100}
+.progress-fill{
+  position:absolute; top:0; right:0; height:100%; width:0;
+  background:linear-gradient(90deg,var(--gold),var(--wine),var(--gold),var(--amber));
+  background-size:300% 100%; animation:shine 5s linear infinite;
+  box-shadow:0 0 14px rgba(220,170,70,.85), 0 0 30px rgba(220,170,70,.4);
+}
+@keyframes shine{to{background-position:300% 0}}
+.progress-fruit{
+  position:fixed; top:-9px; right:0; z-index:101; width:20px; height:20px; pointer-events:none;
+  transform:translateX(50%); filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));
+  transition:right .18s var(--ease);
+}
+
+/* ===== روبان نشانگر ===== */
+.bookmark-ribbon{
+  position:fixed; top:0; right:28px; width:26px; height:130px; z-index:80;
+  background:linear-gradient(180deg,#C4445E 0%,#7A2233 55%,#4A1119 100%);
+  clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
+  box-shadow:0 8px 20px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.2), inset 0 -2px 4px rgba(0,0,0,.35);
+  transition:transform .5s var(--bounce);
+}
+.bookmark-ribbon::after{
+  content:''; position:absolute; inset:7px; border:1px dashed rgba(255,255,255,.35);
+  border-bottom:none; border-radius:2px;
+}
+.bookmark-ribbon::before{
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,255,255,.08) 3px 4px);
+}
+body:hover .bookmark-ribbon{transform:translateY(-7px) rotate(-1deg)}
+
+/* ===== دکمه موزیک ===== */
+.music-charm{
+  position:fixed; top:22px; left:22px; width:52px; height:52px; border-radius:50%;
+  border:2px solid var(--gold); cursor:pointer; z-index:95; padding:0;
+  background:radial-gradient(circle at 32% 28%,#FBEBC0,#C9A875 55%,#8B6B3A 100%);
+  box-shadow:0 8px 22px rgba(0,0,0,.45), inset 0 2px 6px rgba(255,255,255,.5), inset 0 -2px 6px rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .4s var(--bounce), box-shadow .4s;
+  color:#4A3020;
+}
+.music-charm:hover{transform:scale(1.12) rotate(-8deg)}
+.music-charm svg{width:26px; height:26px}
+.music-charm .wave{opacity:0; transition:opacity .4s}
+.music-charm.playing .wave{opacity:1; animation:wave 1.4s ease-in-out infinite}
+.music-charm.playing .note{animation:note 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes note{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+.music-charm.playing{border-color:var(--gold-l); animation:charmPulse 2.4s ease-in-out infinite}
+.music-charm.playing::after{
+  content:''; position:absolute; inset:-7px; border-radius:50%;
+  border:2px solid var(--gold-l); animation:charmRing 2.4s ease-out infinite;
+}
+@keyframes charmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes charmRing{0%{transform:scale(.8);opacity:.85}100%{transform:scale(1.7);opacity:0}}
+
+/* ===== پروانه‌ها ===== */
+.butterfly{
+  position:fixed; top:0; left:0; width:64px; height:52px; z-index:60;
+  pointer-events:none; will-change:transform;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));
+}
+.butterfly svg{width:100%; height:100%; overflow:visible}
+.butterfly .wing{transform-box:fill-box; will-change:transform}
+.butterfly .wing.left{transform-origin:100% 50%}
+.butterfly .wing.right{transform-origin:0% 50%}
+
+/* ===== نور موس ===== */
+.cursor-light{
+  position:fixed; left:0; top:0; width:560px; height:560px; border-radius:50%;
+  pointer-events:none; z-index:45; opacity:0; mix-blend-mode:screen;
+  background:radial-gradient(circle, rgba(255,220,150,.22), rgba(255,180,100,.06) 40%, transparent 70%);
+  transform:translate(-50%,-50%); transition:opacity .5s;
+}
+
+/* ===== کاور ===== */
+.diary-cover{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(ellipse at center, rgba(100,60,25,.4), rgba(10,6,3,.96));
+  cursor:pointer; perspective:1700px; overflow:hidden;
+  transition:opacity 1s ease .5s;
+}
+.diary-cover.opened{opacity:0; pointer-events:none}
+.cover-book{
+  width:min(360px,80vw); aspect-ratio:3/4; position:relative;
+  transform-style:preserve-3d; animation:float 5.5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-12px) rotateY(-7deg)}}
+.cover-inside{
+  position:absolute; inset:0; border-radius:7px 13px 13px 7px; transform:translateZ(-3px);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(160,100,55,.6), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(95,55,32,.6), transparent 50%),
+    repeating-linear-gradient(45deg,#3a2414 0 6px,#4a2e1a 6px 12px);
+  box-shadow:inset 0 0 50px rgba(0,0,0,.7);
+}
+.cover-front{
+  position:absolute; inset:0; border-radius:7px 13px 13px 7px;
+  transform-origin:right center; transform-style:preserve-3d;
+  transition:transform 1.4s var(--ease); backface-visibility:hidden;
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(160,95,45,.95), transparent 55%),
+    radial-gradient(ellipse at 75% 85%, rgba(85,45,22,.95), transparent 55%),
+    linear-gradient(135deg,#6B3A1E 0%,#4A2410 50%,#3A1808 100%);
+  box-shadow:
+    0 34px 90px rgba(0,0,0,.75), 0 12px 34px rgba(0,0,0,.55),
+    inset 0 0 50px rgba(0,0,0,.45), inset 0 2px 0 rgba(200,150,90,.35);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:40px 30px; overflow:hidden;
+}
+.cover-front::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(220,170,110,.12) .5px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(220,170,110,.1) .5px, transparent 1px);
+  background-size:14px 14px,18px 18px;
+}
+.cover-front::after{
+  content:''; position:absolute; inset:18px; border:1.5px solid rgba(210,160,100,.55);
+  border-radius:5px; pointer-events:none;
+}
+.cover-front .frame2{
+  position:absolute; inset:26px; border:1px dashed rgba(210,160,100,.35);
+  border-radius:3px; pointer-events:none;
+}
+.diary-cover.opened .cover-front{transform:rotateY(168deg)}
+.cover-ribbon{
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  width:24px; height:74px; background:linear-gradient(180deg,#C0392B,#7A2233);
+  box-shadow:0 5px 14px rgba(0,0,0,.55);
+  clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%); z-index:2;
+}
+.cover-corner{position:absolute; width:44px; height:44px; pointer-events:none; opacity:.85}
+.cover-corner.tl{top:24px; left:24px}
+.cover-corner.tr{top:24px; right:24px; transform:scaleX(-1)}
+.cover-corner.bl{bottom:24px; left:24px; transform:scaleY(-1)}
+.cover-corner.br{bottom:24px; right:24px; transform:scale(-1,-1)}
+.cover-shamsa{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:76%; height:auto; opacity:.32; pointer-events:none}
+.cover-title{
+  font-family:'Noto Nastaliq Urdu',serif; font-size:clamp(66px,12vw,100px); font-weight:700;
+  color:#E8C070; line-height:1.2; margin-bottom:6px; position:relative; z-index:1;
+  text-shadow:0 2px 0 #8B6B3A, 0 5px 14px rgba(0,0,0,.8), 0 0 46px rgba(220,170,70,.55);
+}
+.cover-sub{font-family:'Lalezar',cursive; font-size:17px; color:#D4B080; margin-bottom:34px; position:relative; z-index:1; letter-spacing:1px}
+.cover-hint{
+  position:absolute; bottom:38px; font-family:'Lalezar',cursive; font-size:15px; color:#E8C070;
+  animation:hintPulse 2.2s ease-in-out infinite; z-index:2;
+  display:flex; align-items:center; gap:8px;
+}
+.cover-hint svg{width:18px; height:18px; animation:hintUp 1.6s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{opacity:.55; transform:scale(1)}50%{opacity:1; transform:scale(1.06)}}
+@keyframes hintUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.cover-edge{
+  position:absolute; top:5px; bottom:5px; right:-9px; width:18px;
+  background:linear-gradient(to right,#F8EBC8,#D4B890); border-radius:0 5px 5px 0;
+  box-shadow:5px 0 14px rgba(0,0,0,.45);
+}
+
+/* ===== محتوای دفترچه ===== */
+.diary{position:relative; z-index:2; opacity:0; transition:opacity 1s ease .6s}
+.diary.revealed{opacity:1}
+
+.page{padding:52px 20px; display:flex; justify-content:center; perspective:1600px}
+.page:first-child{padding-top:96px}
+
+.paper{
+  position:relative; width:100%; max-width:820px;
+  padding:clamp(38px,5.5vw,68px) clamp(24px,5vw,60px);
+  border-radius:3px; isolation:isolate;
+  box-shadow:0 2px 4px rgba(0,0,0,.14), 0 14px 30px rgba(0,0,0,.2), 0 34px 74px rgba(0,0,0,.18);
+  transition:box-shadow .7s, transform .7s var(--ease);
+  overflow:hidden;
+}
+.paper:hover{box-shadow:0 2px 4px rgba(0,0,0,.14), 0 20px 40px rgba(0,0,0,.24), 0 44px 90px rgba(0,0,0,.2)}
+.paper::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background-image:var(--grain); opacity:.35; mix-blend-mode:multiply; z-index:0;
+}
+.paper::after{
+  content:''; position:absolute; top:0; bottom:0; left:-70%; width:60%; z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.18),transparent);
+  transform:skewX(-14deg); opacity:0; pointer-events:none;
+}
+.page.turn-in .paper::after{animation:sweep 1.2s ease-out}
+@keyframes sweep{0%{left:-70%;opacity:0}18%{opacity:1}100%{left:110%;opacity:0}}
+.paper > *{position:relative; z-index:1}
+
+/* انواع کاغذ */
+.paper-plain{
+  background-color:#F2E5CB;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(139,105,70,.11), transparent 38%),
+    radial-gradient(circle at 88% 82%, rgba(139,105,70,.08), transparent 38%),
+    linear-gradient(180deg, rgba(255,250,235,.4), transparent 30%);
+}
+.paper-ruled{
+  background-color:#FAF3E3;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 35px, rgba(70,110,170,.15) 35px 36px);
+}
+.paper-graph{
+  background-color:#FAF7F0;
+  background-image:
+    linear-gradient(rgba(70,140,120,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70,140,120,.14) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.paper-kraft{
+  background-color:#C9A875;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(60,40,20,.17), transparent 42%),
+    radial-gradient(circle at 82% 76%, rgba(60,40,20,.14), transparent 42%),
+    var(--paper-fiber);
+}
+.paper-stained{
+  background-color:#F5E8C8;
+  background-image:
+    radial-gradient(circle at 80% 16%, rgba(139,90,40,.18), transparent 25%),
+    radial-gradient(circle at 18% 72%, rgba(139,90,40,.14), transparent 22%),
+    radial-gradient(circle at 55% 45%, rgba(139,90,40,.06), transparent 40%);
+}
+.paper-title{
+  text-align:center;
+  background:linear-gradient(135deg,#FCF5E3,#F3E6C6 50%,#FCF5E3);
+}
+.paper-title .frame{position:absolute; inset:16px; border:2px solid rgba(180,132,50,.55); pointer-events:none; z-index:0}
+.paper-title .frame::after{content:''; position:absolute; inset:7px; border:1px dashed rgba(180,132,50,.45)}
+
+/* المان‌های تزئینی */
+.fold{
+  position:absolute; top:0; right:0; width:56px; height:56px; pointer-events:none; z-index:3;
+  background:linear-gradient(225deg, transparent 50%, rgba(139,90,40,.22) 50%, rgba(139,90,40,.36) 100%);
+  box-shadow:-2px 2px 6px rgba(0,0,0,.2);
+}
+.tape{
+  position:absolute; width:78px; height:25px; z-index:4; opacity:.93;
+  background:linear-gradient(180deg, rgba(238,220,175,.94), rgba(214,194,144,.9));
+  box-shadow:0 3px 6px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.65);
+  clip-path:polygon(0 12%,4% 0,96% 6%,100% 20%,98% 88%,94% 100%,5% 94%,0 82%);
+  transition:transform .3s;
+}
+.tape.tl{top:-12px; left:-18px; transform:rotate(-24deg)}
+.tape.tr{top:-12px; right:-18px; transform:rotate(24deg)}
+.tape.top{top:-14px; left:50%; transform:translateX(-50%) rotate(-2deg)}
+.stain{
+  position:absolute; border-radius:50%; pointer-events:none; z-index:0;
+  background:radial-gradient(circle at 45% 45%, rgba(139,90,40,.17), rgba(139,90,40,.21) 58%, rgba(139,90,40,.07) 74%, transparent 80%);
+  filter:blur(1.2px);
+}
+.stain::after{
+  content:''; position:absolute; inset:11%; border-radius:50%;
+  border:2px solid rgba(139,90,40,.24); filter:blur(.6px);
+}
+.stain::before{
+  content:''; position:absolute; inset:22%; border-radius:50%;
+  background:radial-gradient(circle, rgba(139,90,40,.18), transparent 70%);
+}
+.sunlight{
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+  background:linear-gradient(135deg, rgba(255,240,200,.55), rgba(255,240,200,.14) 28%, transparent 55%);
+}
+.sunbeam{
+  position:absolute; top:-20%; left:20%; width:60%; height:140%;
+  background:linear-gradient(115deg, transparent 30%, rgba(255,240,200,.35) 50%, transparent 70%);
+  filter:blur(18px); pointer-events:none; z-index:0;
+  animation:beam 12s ease-in-out infinite;
+}
+@keyframes beam{0%,100%{transform:translateX(-10%) rotate(0)}50%{transform:translateX(10%) rotate(2deg)}}
+
+/* چیدمان */
+.flow{display:flex; flex-direction:column; gap:14px}
+.flow-tight{gap:8px}
+
+/* تیتر */
+.kicker{font-family:'Lalezar',cursive; font-size:14.5px; color:var(--ink-b); letter-spacing:.6px; opacity:.9}
+.page-title-sm{font-family:'Noto Nastaliq Urdu',serif; font-size:clamp(26px,4vw,38px); color:var(--wine); line-height:1.75}
+.page-head{display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:10px; flex-wrap:wrap}
+.page-head > div:first-child{flex:1; min-width:200px}
+
+/* متن‌ها */
+p{font-size:clamp(15.5px,1.65vw,19px); line-height:2.15; margin-bottom:14px}
+p.soft{color:var(--ink-b)}
+p.hand{font-family:'Lalezar',cursive; color:var(--ink-blue); font-size:clamp(17px,2vw,22px); line-height:2}
+p.whisper{font-family:'Lalezar',cursive; color:var(--ink-b); font-size:15px; opacity:.92}
+.center{text-align:center}
+.hl{background:linear-gradient(180deg,transparent 58%,rgba(200,150,60,.6) 58%); padding:0 5px; border-radius:2px}
+
+/* Reveal */
+.word-reveal span{
+  display:inline-block; opacity:0; transform:translateY(14px) rotate(-1.5deg); filter:blur(5px);
+  transition:opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease);
+  transition-delay:calc(var(--i) * 0.032s);
+}
+.word-reveal.visible span{opacity:1; transform:none; filter:none}
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .95s var(--ease), transform .95s var(--ease)}
+.reveal.visible{opacity:1; transform:none}
+
+/* استیکر و استیکی‌نوت */
+.sticker{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 16px; font-family:'Lalezar',cursive; font-size:18px;
+  border-radius:5px; transform:rotate(-3deg); background:#F5E29E; color:var(--ink);
+  box-shadow:0 2px 4px rgba(0,0,0,.15),0 7px 14px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.55);
+  border:1px solid rgba(180,150,60,.4); position:relative;
+}
+.sticker.wine{background:#B8405A; color:#FFF9F0}
+.sticker svg{width:20px; height:20px; flex:0 0 auto}
+.sticky-note{
+  padding:24px 24px; font-family:'Lalezar',cursive; font-size:18.5px; line-height:2;
+  box-shadow:0 2px 4px rgba(0,0,0,.1),0 10px 24px rgba(0,0,0,.2); transform:rotate(-1.4deg);
+  transition:transform .4s var(--bounce); position:relative;
+}
+.sticky-note:hover{transform:rotate(0) scale(1.015)}
+.sticky-note::after{
+  content:''; position:absolute; right:0; bottom:0; width:28px; height:28px;
+  background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.09) 50%,rgba(0,0,0,.17));
+}
+.sticky-yellow{background:linear-gradient(135deg,#F5E29E,#EFD983)}
+.sticky-mint{background:linear-gradient(135deg,#C8E5D0,#B4DAC0); transform:rotate(1.4deg)}
+.sticky-pink{background:linear-gradient(135deg,#F5C8D0,#EAB0BC); transform:rotate(-.8deg)}
+
+/* کادر نقل‌قول */
+.quote-card{
+  background:linear-gradient(135deg,#fdf7e7,#f6ead0); border:1px solid rgba(180,150,60,.4);
+  border-radius:5px; padding:28px 26px; position:relative; cursor:pointer;
+  box-shadow:0 3px 6px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.18);
+  transform:rotate(var(--r,0deg));
+  transition:transform .5s var(--bounce), box-shadow .5s;
+  overflow:hidden;
+}
+.quote-card::after{
+  content:''; position:absolute; inset:5px; border:1px dashed rgba(180,150,60,.35);
+  border-radius:3px; pointer-events:none;
+}
+.quote-card:hover{transform:rotate(0) scale(1.02); box-shadow:0 8px 16px rgba(0,0,0,.18),0 22px 48px rgba(0,0,0,.26)}
+.quote-card::before{
+  content:'”'; position:absolute; top:-30px; right:14px; font-family:Georgia,serif;
+  font-size:120px; line-height:1; color:rgba(180,150,60,.32);
+}
+.quote-text{font-family:'Noto Nastaliq Urdu',serif; font-size:clamp(18px,2.2vw,24px); line-height:2.15; text-align:center}
+.quote-author{font-family:'Lalezar',cursive; font-size:15px; color:var(--ink-b); text-align:center; margin-top:12px}
+.quote-note{
+  margin-top:14px; padding-top:14px; border-top:1px dashed rgba(180,150,60,.5);
+  font-family:'Lalezar',cursive; font-size:15px; color:var(--wine); text-align:center; line-height:1.95;
+  max-height:0; overflow:hidden; opacity:0;
+  transition:max-height .55s var(--ease), opacity .4s;
+}
+.quote-card.flipped .quote-note{max-height:160px; opacity:1}
+
+/* تصویرسازی نامه پستی */
+.stamp-svg{
+  width:clamp(86px,13vw,116px); height:auto;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.28)); transform:rotate(6deg);
+  transition:transform .4s var(--bounce);
+}
+.stamp-svg:hover{transform:rotate(1deg) scale(1.06)}
+.postmark-svg{
+  width:clamp(96px,15vw,134px); height:auto; opacity:.82;
+  transform:rotate(-8deg); margin-top:-8px;
+}
+.stamp-wrap{display:flex; flex-direction:column; align-items:flex-end; position:relative}
+.stamp-ink{
+  position:absolute; top:50px; left:-6px; width:96px; height:96px; pointer-events:none;
+  opacity:.45; mix-blend-mode:multiply;
+}
+
+/* تصویرسازی تذهیب */
+.frontispiece{width:100%; max-width:460px; margin:0 auto 10px; display:block}
+.frontispiece svg{width:100%; height:100%; display:block}
+
+/* پلارویدها */
+.polaroids{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:32px 24px; padding:12px 0 6px}
+.polaroid{
+  position:relative; background:#FFFCF5; padding:12px 12px 46px; cursor:pointer;
+  box-shadow:0 3px 6px rgba(0,0,0,.16),0 12px 28px rgba(0,0,0,.22);
+  transform:rotate(var(--r,0deg)); transition:transform .55s var(--bounce), box-shadow .55s;
+  transform-style:preserve-3d; will-change:transform;
+}
+.polaroid:hover{transform:rotate(0) translateY(-10px) scale(1.05); z-index:5;
+  box-shadow:0 8px 16px rgba(0,0,0,.22),0 24px 50px rgba(0,0,0,.32)}
+.polaroid-photo{
+  position:relative; width:100%; aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; border-radius:2px;
+  background:radial-gradient(circle at 30% 25%, #fdf6e6, #d9c19a 70%, #b99a6e 100%);
+  box-shadow:inset 0 0 32px rgba(90,60,30,.28);
+  transition:transform .65s var(--ease), opacity .45s;
+}
+.polaroid-photo .emoji{font-size:clamp(46px,8vw,70px); line-height:1; filter:drop-shadow(0 5px 8px rgba(0,0,0,.28))}
+.polaroid-photo .art{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:.55}
+.polaroid-photo .art svg{width:70%; height:70%}
+.polaroid-photo .emoji{position:relative; z-index:1}
+.polaroid-photo::after{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 70% 25%, rgba(255,255,255,.4), transparent 45%),
+             linear-gradient(180deg, transparent 60%, rgba(60,40,20,.2));
+  pointer-events:none;
+}
+.polaroid-cap{
+  font-family:'Lalezar',cursive; font-size:15px; color:var(--ink-b); text-align:center;
+  margin-top:10px; transition:opacity .35s, transform .5s;
+}
+.polaroid-back{
+  position:absolute; inset:12px 12px 46px; display:flex; align-items:center; justify-content:center;
+  padding:14px; text-align:center; font-family:'Lalezar',cursive; font-size:14.5px; line-height:1.95;
+  color:var(--wine); background:linear-gradient(135deg,#fbf2df,#f3e3c4); border-radius:2px;
+  opacity:0; transform:rotateY(180deg); backface-visibility:hidden;
+  box-shadow:inset 0 0 28px rgba(139,90,40,.14);
+  transition:opacity .45s, transform .65s;
+}
+.polaroid.flipped .polaroid-back{opacity:1; transform:rotateY(0)}
+.polaroid.flipped .polaroid-photo,
+.polaroid.flipped .polaroid-cap{opacity:0; transform:rotateY(-180deg)}
+
+/* صحنه چای */
+.tea-wrap{display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 0}
+.tea-scene{
+  width:min(340px,82vw); cursor:pointer; position:relative;
+  transition:transform .55s var(--bounce);
+  filter:drop-shadow(0 14px 28px rgba(60,30,10,.4));
+}
+.tea-scene:hover{transform:scale(1.05) rotate(-1.5deg)}
+.tea-scene.steaming{transform:scale(1.08)}
+.tea-svg{width:100%; height:auto; overflow:visible; display:block}
+.tea-ripple{
+  position:absolute; top:38%; left:50%; width:100px; height:30px;
+  transform:translate(-50%,-50%); pointer-events:none;
+  border:2px solid rgba(255,255,255,.7); border-radius:50%; opacity:0;
+  animation:ripple 1.6s ease-out;
+}
+@keyframes ripple{0%{width:20px; height:6px; opacity:.9}100%{width:220px; height:60px; opacity:0}}
+.tea-msg{
+  font-family:'Lalezar',cursive; font-size:17px; color:var(--wine);
+  line-height:1.95; text-align:center; transition:transform .45s var(--bounce);
+  min-height:1.9em;
+}
+.tea-msg.pop{transform:scale(1.08)}
+
+/* قوانین */
+.rule-item{
+  display:flex; gap:14px; padding:14px 0; border-bottom:1px dashed rgba(80,50,30,.28);
+  font-family:'Lalezar',cursive; font-size:18.5px; line-height:1.9; align-items:flex-start;
+  opacity:0; transform:translateX(28px);
+  transition:opacity .65s var(--ease), transform .65s var(--ease);
+  cursor:pointer; position:relative;
+}
+.rule-item.visible{opacity:1; transform:none}
+.rule-item:last-child{border-bottom:none}
+.rule-num{
+  flex:0 0 36px; width:36px; height:36px; border-radius:50%;
+  border:2px solid var(--wine); color:var(--wine);
+  display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700;
+  transition:all .45s var(--bounce); position:relative;
+}
+.rule-num::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  border:2px solid var(--wine); opacity:0;
+  transition:opacity .4s, transform .5s;
+}
+.rule-item:hover .rule-num{background:var(--wine); color:#FFF9F0; transform:scale(1.15) rotate(-10deg)}
+.rule-item.done .rule-num{background:var(--wine); color:#FFF9F0; transform:rotate(-8deg)}
+.rule-item.done .rule-num::after{opacity:.5; transform:scale(1.5)}
+.rule-item.done .rule-text{color:var(--wine)}
+.rule-text{flex:1; padding-top:4px}
+.rule-note{
+  display:block; font-family:'Vazirmatn',sans-serif; font-size:13.5px; color:var(--ink-b);
+  margin-top:5px; font-style:italic; font-weight:400;
+}
+
+/* امضا و مهر */
+.signature-block{text-align:center; padding:18px 0}
+.signature-name{
+  font-family:'Noto Nastaliq Urdu',serif; font-size:clamp(34px,6vw,50px); color:var(--wine);
+  line-height:1.8; display:inline-block; position:relative;
+}
+.signature-name::after{
+  content:''; position:absolute; bottom:4px; left:-12px; right:-12px; height:12px;
+  background:radial-gradient(ellipse, rgba(180,130,60,.35), transparent 70%);
+  border-radius:50%; filter:blur(2px);
+}
+.signature-note{font-family:'Lalezar',cursive; font-size:15px; color:var(--ink-b); font-style:italic; margin-bottom:16px}
+.wax-seal{
+  position:relative; width:96px; height:96px; margin:16px auto;
+  display:flex; align-items:center; justify-content:center;
+  color:#FFF9F0; font-family:'Noto Nastaliq Urdu',serif; font-size:26px; font-weight:700;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));
+  animation:sealPulse 4.5s ease-in-out infinite;
+}
+.wax-seal svg{position:absolute; inset:0; width:100%; height:100%}
+.wax-seal span{position:relative; z-index:1}
+@keyframes sealPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.07) rotate(3deg)}}
+.witness-line{font-family:'Lalezar',cursive; font-size:16px; color:var(--ink-b); line-height:2; margin-top:14px}
+
+/* دکمه‌ها */
+.final-actions{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:30px}
+.action-btn{
+  position:relative; padding:14px 26px; border:none; border-radius:7px;
+  font-family:'Lalezar',cursive; font-size:16.5px; color:#FFF9F0; cursor:pointer;
+  display:inline-flex; align-items:center; gap:9px; overflow:hidden;
+  box-shadow:0 5px 12px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .45s var(--bounce), box-shadow .45s;
+}
+.action-btn svg{width:20px; height:20px}
+.action-btn::before{
+  content:''; position:absolute; inset:3px; border-radius:5px;
+  border:1px dashed rgba(255,255,255,.45); pointer-events:none;
+}
+.action-btn:hover{transform:translateY(-5px) rotate(-1.5deg) scale(1.05); box-shadow:0 12px 24px rgba(0,0,0,.38)}
+.action-btn:active{transform:scale(.96)}
+.action-btn.b1{background:linear-gradient(135deg,#b8405a,#7a2233)}
+.action-btn.b2{background:linear-gradient(135deg,#8b6fb8,#5a4080)}
+.action-btn.b3{background:linear-gradient(135deg,#c9a020,#8b6b10)}
+.action-msg{
+  margin:20px auto 0; max-width:560px; padding:16px 24px; border-radius:7px; text-align:center;
+  font-family:'Lalezar',cursive; font-size:17.5px; line-height:2; color:var(--wine);
+  background:linear-gradient(135deg,rgba(245,226,158,.7),rgba(245,200,208,.7));
+  border:1px dashed rgba(180,130,60,.6);
+  transition:transform .5s var(--bounce), box-shadow .4s;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+.action-msg.pop{transform:scale(1.05); box-shadow:0 6px 16px rgba(0,0,0,.2)}
+
+/* دوودل‌ها */
+.doodle-arrow{width:54px; height:26px; vertical-align:middle; margin:0 8px; opacity:.75}
+.doodle-heart{width:40px; height:40px; margin:6px auto; display:block}
+.doodle-star{width:28px; height:28px; margin:6px auto; display:block; animation:starSpin 10s linear infinite}
+@keyframes starSpin{to{transform:rotate(360deg)}}
+
+/* شمع */
+.candle-wrap{position:absolute; top:14px; left:16px; z-index:4; pointer-events:none}
+.candle-svg{width:36px; height:64px; filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+.flame{transform-box:fill-box; transform-origin:50% 100%; animation:flame 0.9s ease-in-out infinite alternate}
+@keyframes flame{
+  0%{transform:scale(1,1) rotate(-1deg)}
+  50%{transform:scale(.95,1.08) rotate(1deg)}
+  100%{transform:scale(1.02,.94) rotate(-.5deg)}
+}
+.flame-glow{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.85}}
+
+/* کانواس گرد و غبار */
+#dust{position:fixed; inset:0; z-index:50; pointer-events:none; opacity:.7}
+
+/* باران برگ */
+.leaf-fall{
+  position:fixed; z-index:55; pointer-events:none; will-change:transform;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));
+}
+
+/* تایپ‌رایتر */
+.typewriter{display:inline-block; overflow:hidden; white-space:pre-wrap; border-left:none}
+.typewriter .cursor{
+  display:inline-block; width:2px; height:1em; background:var(--ink); margin-right:2px;
+  vertical-align:middle; animation:blink .9s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* خط‌خطی دست‌نویس */
+.draw-path{stroke-dasharray:1000; stroke-dashoffset:1000; animation:draw 2.4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* تیتر صفحه با درخشش */
+.glint{
+  background:linear-gradient(110deg, var(--wine) 0%, var(--wine) 45%, #E8B050 50%, var(--wine) 55%, var(--wine) 100%);
+  background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  animation:glint 5s ease-in-out infinite;
+}
+@keyframes glint{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+
+/* موبایل */
+@media(max-width:620px){
+  .page{padding:38px 12px}
+  .page:first-child{padding-top:72px}
+  .bookmark-ribbon{right:10px; width:20px; height:100px}
+  .music-charm{width:46px; height:46px; top:14px; left:14px}
+  .butterfly{width:44px; height:36px}
+  .polaroids{grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); gap:24px 18px}
+  p{font-size:15px}
+  .sticky-note{padding:20px 18px; font-size:16.5px}
+  .rule-item{font-size:16.5px}
+  .action-btn{font-size:15px; padding:12px 20px}
+  .cover-title{font-size:60px}
+  .candle-wrap{display:none}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-fruit" id="progressFruit">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="#E08A2C"/><path d="M12 6 Q14 2 18 3" stroke="#4A7A3A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+</div>
+<div class="bookmark-ribbon"></div>
+<button class="music-charm" id="musicBtn" aria-label="موسیقی">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <g class="note">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </g>
+    <g class="wave">
+      <path d="M2 10 Q4 8 2 6 M22 10 Q20 8 22 6" stroke-width="1.5"/>
+    </g>
+  </svg>
+</button>
+
+<!-- پروانه ۱ -->
+<div class="butterfly" id="bf1">
+  <svg viewBox="0 0 60 50" xmlns="http://www.w3.org/2000/svg">
+    <g class="wing left">
+      <path d="M30 25 Q10 8 4 18 Q2 30 30 25 Z" fill="#B8405A"/>
+      <path d="M30 25 Q12 40 6 38 Q4 28 30 25 Z" fill="#7A2233"/>
+      <path d="M28 22 Q16 13 9 18" fill="none" stroke="#E0B860" stroke-width=".9" opacity=".8"/>
+      <circle cx="14" cy="22" r="1.5" fill="#F5E29E" opacity=".9"/>
+    </g>
+    <g class="wing right">
+      <path d="M30 25 Q50 8 56 18 Q58 30 30 25 Z" fill="#B8405A"/>
+      <path d="M30 25 Q48 40 54 38 Q56 28 30 25 Z" fill="#7A2233"/>
+      <path d="M32 22 Q44 13 51 18" fill="none" stroke="#E0B860" stroke-width=".9" opacity=".8"/>
+      <circle cx="46" cy="22" r="1.5" fill="#F5E29E" opacity=".9"/>
+    </g>
+    <ellipse cx="30" cy="25" rx="1.9" ry="6.5" fill="#2A1E14"/>
+    <path d="M29 19 Q27 14 25 12 M31 19 Q33 14 35 12" fill="none" stroke="#2A1E14" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="25" cy="12" r="1" fill="#2A1E14"/>
+    <circle cx="35" cy="12" r="1" fill="#2A1E14"/>
+  </svg>
+</div>
+<!-- پروانه ۲ -->
+<div class="butterfly" id="bf2" style="width:44px;height:36px">
+  <svg viewBox="0 0 60 50" xmlns="http://www.w3.org/2000/svg">
+    <g class="wing left">
+      <path d="M30 25 Q10 8 4 18 Q2 30 30 25 Z" fill="#E0B860"/>
+      <path d="M30 25 Q12 40 6 38 Q4 28 30 25 Z" fill="#B08030"/>
+      <circle cx="14" cy="22" r="1.4" fill="#FFF9F0" opacity=".9"/>
+    </g>
+    <g class="wing right">
+      <path d="M30 25 Q50 8 56 18 Q58 30 30 25 Z" fill="#E0B860"/>
+      <path d="M30 25 Q48 40 54 38 Q56 28 30 25 Z" fill="#B08030"/>
+      <circle cx="46" cy="22" r="1.4" fill="#FFF9F0" opacity=".9"/>
+    </g>
+    <ellipse cx="30" cy="25" rx="1.6" ry="5.5" fill="#4A2410"/>
+  </svg>
+</div>
+
+<div class="cursor-light" id="cursorLight"></div>
+
+<!-- کاور -->
+<div class="diary-cover" id="cover">
+  <div class="cover-book">
+    <div class="cover-inside"></div>
+    <div class="cover-front">
+      <div class="cover-ribbon"></div>
+      <svg class="cover-shamsa" viewBox="0 0 300 300" aria-hidden="true">
+        <g fill="none" stroke="#E8C070" stroke-width="1.2">
+          <circle cx="150" cy="150" r="120"/>
+          <circle cx="150" cy="150" r="95" stroke-dasharray="4 6"/>
+          <circle cx="150" cy="150" r="70"/>
+          <circle cx="150" cy="150" r="45"/>
+          <g>
+            <path d="M150 30 L140 70 L150 80 L160 70 Z"/>
+            <path d="M150 270 L140 230 L150 220 L160 230 Z"/>
+            <path d="M30 150 L70 140 L80 150 L70 160 Z"/>
+            <path d="M270 150 L230 140 L220 150 L230 160 Z"/>
+            <path d="M65 65 L95 95 L90 105 L80 100 Z"/>
+            <path d="M235 65 L205 95 L210 105 L220 100 Z"/>
+            <path d="M65 235 L95 205 L90 195 L80 200 Z"/>
+            <path d="M235 235 L205 205 L210 195 L220 200 Z"/>
+          </g>
+          <g fill="#E8C070">
+            <circle cx="150" cy="150" r="6"/>
+            <circle cx="150" cy="120" r="4"/>
+            <circle cx="150" cy="180" r="4"/>
+            <circle cx="120" cy="150" r="4"/>
+            <circle cx="180" cy="150" r="4"/>
+            <circle cx="129" cy="129" r="3"/>
+            <circle cx="171" cy="129" r="3"/>
+            <circle cx="129" cy="171" r="3"/>
+            <circle cx="171" cy="171" r="3"/>
+          </g>
+        </g>
+      </svg>
+      <svg class="cover-corner tl" viewBox="0 0 40 40"><path d="M0 20 Q20 20 20 0" fill="none" stroke="#D4B080" stroke-width="1.5"/><path d="M0 30 Q30 30 30 0" fill="none" stroke="#D4B080" stroke-width="1" opacity=".6"/><circle cx="8" cy="8" r="2" fill="#D4B080"/><circle cx="14" cy="14" r="1" fill="#D4B080"/></svg>
+      <svg class="cover-corner tr" viewBox="0 0 40 40"><path d="M0 20 Q20 20 20 0" fill="none" stroke="#D4B080" stroke-width="1.5"/><path d="M0 30 Q30 30 30 0" fill="none" stroke="#D4B080" stroke-width="1" opacity=".6"/><circle cx="8" cy="8" r="2" fill="#D4B080"/><circle cx="14" cy="14" r="1" fill="#D4B080"/></svg>
+      <svg class="cover-corner bl" viewBox="0 0 40 40"><path d="M0 20 Q20 20 20 0" fill="none" stroke="#D4B080" stroke-width="1.5"/><path d="M0 30 Q30 30 30 0" fill="none" stroke="#D4B080" stroke-width="1" opacity=".6"/><circle cx="8" cy="8" r="2" fill="#D4B080"/><circle cx="14" cy="14" r="1" fill="#D4B080"/></svg>
+      <svg class="cover-corner br" viewBox="0 0 40 40"><path d="M0 20 Q20 20 20 0" fill="none" stroke="#D4B080" stroke-width="1.5"/><path d="M0 30 Q30 30 30 0" fill="none" stroke="#D4B080" stroke-width="1" opacity=".6"/><circle cx="8" cy="8" r="2" fill="#D4B080"/><circle cx="14" cy="14" r="1" fill="#D4B080"/></svg>
+      <div class="cover-title">سحر</div>
+      <div class="cover-sub">یه دفترچه خاطره</div>
+      <div class="cover-hint">
+        <span>بزن تا باز شه</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+      </div>
+    </div>
+    <div class="cover-edge"></div>
+  </div>
+</div>
+
+<main class="diary" id="diary">
+
+  <!-- صفحه عنوان -->
+  <section class="page">
+    <div class="paper paper-title">
+      <div class="frame"></div>
+      <svg class="frontispiece" viewBox="0 0 360 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E8C070"/><stop offset=".5" stop-color="#B08030"/><stop offset="1" stop-color="#E8C070"/>
+          </linearGradient>
+          <radialGradient id="gGlow" cx="50%" cy="50%">
+            <stop offset="0" stop-color="#F8E0A0" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#F8E0A0" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="180" cy="100" r="95" fill="url(#gGlow)"/>
+        <g transform="translate(180,100)" fill="none" stroke="url(#g1)">
+          <circle r="52" stroke-width="2"/>
+          <circle r="41" stroke-width="1"/>
+          <circle r="29" stroke-width="1" stroke-dasharray="3 3"/>
+          <g stroke-width="1.3" opacity=".9">
+            <path d="M0 -92 L-7 -72 L0 -65 L7 -72 Z"/>
+            <path d="M0 92 L-7 72 L0 65 L7 72 Z"/>
+            <path d="M-92 0 L-72 -7 L-65 0 L-72 7 Z"/>
+            <path d="M92 0 L72 -7 L65 0 L72 7 Z"/>
+            <path d="M65 -65 L50 -46 L45 -51 L60 -70 Z"/>
+            <path d="M-65 -65 L-50 -46 L-45 -51 L-60 -70 Z"/>
+            <path d="M65 65 L50 46 L45 51 L60 70 Z"/>
+            <path d="M-65 65 L-50 46 L-45 51 L-60 70 Z"/>
+            <path d="M85 -35 L68 -25 L65 -30 L82 -40 Z"/>
+            <path d="M-85 -35 L-68 -25 L-65 -30 L-82 -40 Z"/>
+            <path d="M85 35 L68 25 L65 30 L82 40 Z"/>
+            <path d="M-85 35 L-68 25 L-65 30 L-82 40 Z"/>
+            <path d="M35 -85 L25 -68 L30 -65 L40 -82 Z"/>
+            <path d="M-35 -85 L-25 -68 L-30 -65 L-40 -82 Z"/>
+            <path d="M35 85 L25 68 L30 65 L40 82 Z"/>
+            <path d="M-35 85 L-25 68 L-30 65 L-40 82 Z"/>
+          </g>
+          <g fill="url(#g1)" stroke="none">
+            <circle r="6"/><circle cy="-14" r="3.5"/><circle cy="14" r="3.5"/>
+            <circle cx="-14" r="3.5"/><circle cx="14" r="3.5"/>
+            <circle cx="-10" cy="-10" r="2.6"/><circle cx="10" cy="-10" r="2.6"/>
+            <circle cx="-10" cy="10" r="2.6"/><circle cx="10" cy="10" r="2.6"/>
+            <circle cy="-24" r="1.8"/><circle cy="24" r="1.8"/>
+            <circle cx="-24" r="1.8"/><circle cx="24" r="1.8"/>
+          </g>
+        </g>
+        <g fill="none" stroke="url(#g1)" stroke-width="1.3">
+          <path d="M30 190 Q90 168 180 190 Q270 212 330 190"/>
+          <path d="M80 180 Q125 168 180 182 Q235 168 280 180"/>
+          <circle cx="180" cy="190" r="5" fill="url(#g1)"/>
+          <circle cx="125" cy="180" r="2.5" fill="url(#g1)"/>
+          <circle cx="235" cy="180" r="2.5" fill="url(#g1)"/>
+          <circle cx="65" cy="188" r="2" fill="url(#g1)"/>
+          <circle cx="295" cy="188" r="2" fill="url(#g1)"/>
+        </g>
+      </svg>
+
+      <p class="kicker">این دفترچه متعلق است به</p>
+      <h1 style="font-family:'Noto Nastaliq Urdu',serif; font-size:clamp(56px,10vw,92px); color:var(--wine); line-height:1.3; margin:10px 0 4px; text-shadow:0 3px 12px rgba(122,34,51,.22)">سحر</h1>
+      <p class="kicker">شیرازیِ اصیل 🍊</p>
+
+      <svg viewBox="0 0 340 60" style="width:100%; max-width:360px; margin:26px auto 0; display:block" aria-hidden="true">
+        <g fill="none" stroke="url(#g1)" stroke-width="1.3">
+          <path d="M20 30 Q80 10 170 30 Q260 50 320 30"/>
+          <path d="M65 22 Q120 12 170 24 Q220 12 275 22"/>
+          <circle cx="170" cy="30" r="4.5" fill="url(#g1)"/>
+          <circle cx="120" cy="22" r="2.5" fill="url(#g1)"/>
+          <circle cx="220" cy="22" r="2.5" fill="url(#g1)"/>
+        </g>
+      </svg>
+
+      <p class="kicker" style="margin-top:24px; opacity:.78; transform:rotate(-1deg)">اسکرول کن تا بری پایین... 🥹</p>
+      <div class="stain" style="bottom:26px; left:16px; width:82px; height:82px; opacity:.55"></div>
+    </div>
+  </section>
+
+  <!-- صفحه ۱: جنگ بود -->
+  <section class="page">
+    <div class="paper paper-ruled">
+      <div class="stain" style="top:18px; left:-30px; width:104px; height:104px"></div>
+      <div class="stain" style="bottom:40px; right:26px; width:74px; height:74px"></div>
+
+      <div class="page-head">
+        <div>
+          <p class="kicker">اولین دیدار</p>
+          <h2 class="page-title-sm glint">جنگ بود</h2>
+        </div>
+        <div class="stamp-wrap">
+          <svg class="stamp-svg" viewBox="0 0 90 110" aria-hidden="true">
+            <defs>
+              <pattern id="perf" width="10" height="10" patternUnits="userSpaceOnUse">
+                <circle cx="5" cy="5" r="2.7" fill="#241a11"/>
+              </pattern>
+              <linearGradient id="stG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F7EBD3"/><stop offset="1" stop-color="#E8D8B0"/>
+              </linearGradient>
+            </defs>
+            <rect width="90" height="110" fill="url(#perf)"/>
+            <rect x="6" y="6" width="78" height="98" fill="url(#stG)"/>
+            <rect x="11" y="11" width="68" height="88" fill="none" stroke="#7A2233" stroke-width="1"/>
+            <circle cx="45" cy="42" r="15" fill="none" stroke="#7A2233" stroke-width="1.5"/>
+            <circle cx="45" cy="42" r="9" fill="#E08A2C"/>
+            <circle cx="42" cy="39" r="2" fill="#F8C070" opacity=".8"/>
+            <path d="M45 33 Q48 29 52 30" stroke="#4A7A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <text x="45" y="70" font-size="7" text-anchor="middle" fill="#4A3020" font-family="Lalezar">جنگ بود</text>
+            <text x="45" y="82" font-size="6" text-anchor="middle" fill="#4A3020" font-family="Vazirmatn">ترمینال جنوب</text>
+            <text x="45" y="94" font-size="6" text-anchor="middle" fill="#4A3020" font-family="Lalezar">۱۴۰۰</text>
+          </svg>
+          <svg class="postmark-svg" viewBox="0 0 120 80" aria-hidden="true">
+            <circle cx="35" cy="40" r="28" fill="none" stroke="#2A4A6B" stroke-width="2"/>
+            <circle cx="35" cy="40" r="24" fill="none" stroke="#2A4A6B" stroke-width=".8" stroke-dasharray="2 3"/>
+            <text x="35" y="35" font-size="8" text-anchor="middle" fill="#2A4A6B" font-family="Lalezar">ترمینال</text>
+            <text x="35" y="45" font-size="7" text-anchor="middle" fill="#2A4A6B" font-family="Lalezar">جنوب</text>
+            <text x="35" y="55" font-size="6" text-anchor="middle" fill="#2A4A6B" font-family="Vazirmatn">۱۴۰۰/۰۹</text>
+            <path d="M65 35 Q75 30 85 35 T105 35 T120 35" fill="none" stroke="#2A4A6B" stroke-width="1.5"/>
+            <path d="M65 42 Q75 37 85 42 T105 42 T120 42" fill="none" stroke="#2A4A6B" stroke-width="1.5"/>
+            <path d="M65 49 Q75 44 85 49 T105 49 T120 49" fill="none" stroke="#2A4A6B" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="word-reveal">سحر، می‌دونی اولین بار کجا دیدمت؟</p>
+      <p class="word-reveal"><span class="sticker wine">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M5 9h14M7 15h10"/></svg>
+        جنگ بود 😐
+      </span></p>
+      <p class="word-reveal">رفته بودم ترمینال جنوب که بلیط بگیرم و برگردم شهرمون.</p>
+      <p class="word-reveal">تو منو از قبل توی دانشکده دیده بودی.</p>
+      <p class="word-reveal">اومدی جلو، با یه لحن مهربون و معصومانه پرسیدی:</p>
+      <p class="word-reveal hand" style="font-size:clamp(20px,2.8vw,26px); color:var(--wine); margin:20px 0">«شما الهیات هستین؟»</p>
+      <p class="word-reveal">و من؟ من یه نگاه به تو کردم و گفتم <span class="hl">«آره»</span> و تمام.</p>
+      <p class="word-reveal">حتی نپرسیدم تو کی هستی. آفرین به من 🤣 از بس خسته بودم.</p>
+      <div class="reveal whisper" style="margin-top:20px">
+        <svg class="doodle-arrow" viewBox="0 0 60 30" fill="none" aria-hidden="true">
+          <path class="draw-path" d="M2 15 Q20 5 40 15 T58 15" stroke="#4A3020" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 10 L58 15 L50 20" stroke="#4A3020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        و بعداً فهمیدم این «آره»ی خشک و خالی، چه اتفاق قشنگی شد 🥹
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحه ۲: عزیزم -->
+  <section class="page">
+    <div class="paper paper-graph">
+      <div class="fold"></div>
+      <div class="tape tl"></div>
+      <div class="tape tr" style="transform:rotate(-20deg)"></div>
+
+      <p class="word-reveal">بعداً تو گروه‌های دانشگاه بیشتر آشنا شدیم. بعد توی دفتر انجمن. و بعد...</p>
+      <p class="word-reveal">و بعدش دیگه تموم شد. دیگه از زندگیم نرفتی 😅</p>
+
+      <div class="sticky-note sticky-yellow">
+        سحر عزیزم،<br>
+        خودت شاید متوجه نباشی که چقدر برام عزیزی،<br>
+        ولی بزار من از زبون خودم واست بگم.
+      </div>
+
+      <p class="word-reveal hand" style="transform:rotate(1.5deg); display:inline-block">سحر، فدات شم والا 🥹💜</p>
+
+      <svg class="doodle-heart" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path class="draw-path" d="M20 35 C8 25 4 16 8 10 C12 4 20 8 20 14 C20 8 28 4 32 10 C36 16 32 25 20 35 Z" stroke="#7A2233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(180,80,100,.2)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- صفحه ۳: خاص + فلسفه -->
+  <section class="page">
+    <div class="paper paper-kraft">
+      <div class="sunlight"></div>
+      <div class="sunbeam"></div>
+
+      <div class="candle-wrap">
+        <svg class="candle-svg" viewBox="0 0 36 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="fGlow" cx="50%" cy="60%">
+              <stop offset="0" stop-color="#FFE8A0" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#FFE8A0" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="waxG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF4D8"/>
+              <stop offset="1" stop-color="#D4B080"/>
+            </linearGradient>
+          </defs>
+          <circle cx="18" cy="14" r="18" fill="url(#fGlow)" class="flame-glow"/>
+          <rect x="12" y="22" width="12" height="40" fill="url(#waxG)" stroke="#8B6B3A" stroke-width=".5"/>
+          <ellipse cx="18" cy="22" rx="6" ry="2" fill="#FFF4D8" stroke="#8B6B3A" stroke-width=".5"/>
+          <path d="M18 14 L17 18 Q18 20 19 18 Z" fill="#FFC040" class="flame"/>
+          <path d="M18 18 L17.3 21 Q18 22.5 18.7 21 Z" fill="#FFF0B0" class="flame" opacity=".8"/>
+        </svg>
+      </div>
+
+      <p class="word-reveal">راستش سحر ببین اگه من بهت بگم خیلی خاصی، واقعاً شاید کلیشه‌ای به نظر بیاد این جمله.</p>
+      <p class="word-reveal">می‌خوام درک کنی که اونقدر خاصی که خود <span class="hl">«خاص بودن»</span> هم واسه توصیف تو کافی نیست.</p>
+      <p class="word-reveal hand center" style="margin:20px 0; color:var(--wine); font-size:clamp(20px,2.8vw,26px)">قربون شکل ماهت بشم 🥹</p>
+
+      <svg class="doodle-star" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <path d="M15 3 L18 12 L27 12 L20 18 L23 27 L15 21 L7 27 L10 18 L3 12 L12 12 Z" stroke="#B08030" stroke-width="2" stroke-linejoin="round" fill="rgba(200,150,60,.35)"/>
+      </svg>
+
+      <div class="quote-card" style="--r:-1deg">
+        <div class="quote-text">«هر که به سحر خیره شود، دیگر به غروب نگاه نخواهد کرد.»</div>
+        <div class="quote-author">— فردریش نیچه</div>
+        <div class="quote-note">پ.ن: نیچه اینو نگفته. ولی اگه می‌دیدت، حتماً می‌گفت 🤷</div>
+      </div>
+      <div class="quote-card" style="--r:1.5deg">
+        <div class="quote-text">«سحر پدیده‌ای است که عقل در توصیفش حیران می‌ماند.»</div>
+        <div class="quote-author">— ایمانوئل کانت</div>
+        <div class="quote-note">پ.ن ۲: کانت هم نگفته. ولی باز هم حق داشت 😐</div>
+      </div>
+      <div class="quote-card" style="--r:-.5deg">
+        <div class="quote-text">«تو مرا جان و جهانی، چه کنم جان و جهان را»</div>
+        <div class="quote-author">— مولانا</div>
+        <div class="quote-note">این یکی رو واقعاً گفته. و من واقعاً حسش می‌کنم 💛</div>
+      </div>
+
+      <p class="whisper center" style="margin-top:14px">(روی هر کدوم بزن تا پ.نش بیاد 😉)</p>
+    </div>
+  </section>
+
+  <!-- صفحه ۴: جزئیات -->
+  <section class="page">
+    <div class="paper paper-plain">
+      <div class="stain" style="top:-30px; right:-36px; width:136px; height:136px"></div>
+
+      <p class="word-reveal">تا حالا دقت کردی وقتی می‌خندی من چطور تمام جزئیات چهرتو بهش متمرکز می‌شم و لبخند می‌زنم؟</p>
+      <p class="word-reveal soft">از مدل چشمای قهوه‌ایت، از اون ابروهای پهنت و از اون چونه‌ی بامزه‌ت گرفته تا حالت موهات و اون شلوار و کفشی که می‌پوشی و اون شیرازی و متین صحبت کردنت.</p>
+
+      <div class="polaroids">
+        <div class="polaroid" style="--r:-3deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="22" ry="14" fill="#fff" stroke="#4A3020" stroke-width="2"/><circle cx="32" cy="34" r="9" fill="#6B3E1E"/><circle cx="32" cy="34" r="4" fill="#1F1309"/><circle cx="29" cy="31" r="2" fill="#fff"/></svg></div>
+            <span class="emoji">👀</span>
+          </div>
+          <div class="polaroid-cap">چشمای قهوه‌ای</div>
+          <div class="polaroid-back">و من هر بار از خودم می‌پرسم: این دختر چرا انقدر قشنگه؟ 🥹 قربون اون چشمای قهوه‌ایت برم 💜</div>
+          <div class="tape top" style="width:58px;height:17px"></div>
+        </div>
+        <div class="polaroid" style="--r:2deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M12 38 Q22 24 32 30 Q42 24 52 38" fill="none" stroke="#4A3020" stroke-width="4" stroke-linecap="round"/><path d="M14 44 Q24 34 32 38 Q40 34 50 44" fill="none" stroke="#4A3020" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg></div>
+            <span class="emoji">😌</span>
+          </div>
+          <div class="polaroid-cap">ابروهای پهن</div>
+          <div class="polaroid-back">آخه یکی به من بگه این ابروها رو با چی کشیدن؟ 🥺 قربونشون برم.</div>
+        </div>
+        <div class="polaroid" style="--r:1.5deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M18 20 Q32 44 46 20 Q32 56 18 20 Z" fill="#F2C9A0" stroke="#4A3020" stroke-width="2"/><circle cx="26" cy="28" r="2" fill="#4A3020"/><circle cx="38" cy="28" r="2" fill="#4A3020"/><path d="M28 36 Q32 39 36 36" fill="none" stroke="#4A3020" stroke-width="1.5"/></svg></div>
+            <span class="emoji">🥰</span>
+          </div>
+          <div class="polaroid-cap">چونه‌ی بامزه</div>
+          <div class="polaroid-back">سحر، این چونه‌ت یه چیزیه که من نمی‌تونم توصیفش کنم. فقط می‌تونم بگم قربونش برم 🥹</div>
+        </div>
+        <div class="polaroid" style="--r:-2deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M10 40 Q18 14 32 18 Q46 14 54 40 Q44 50 32 46 Q20 50 10 40 Z" fill="#8B5A2B" stroke="#4A3020" stroke-width="2"/><path d="M20 34 Q26 24 32 28" fill="none" stroke="#C9A875" stroke-width="2" stroke-linecap="round"/><path d="M44 34 Q38 24 32 28" fill="none" stroke="#C9A875" stroke-width="2" stroke-linecap="round"/></svg></div>
+            <span class="emoji">☕</span>
+          </div>
+          <div class="polaroid-cap">موهات</div>
+          <div class="polaroid-back">اون قهوه‌ای روشن، انگار یه چیزی توی دلم رو روشن می‌کنه هر بار که می‌بینمش 🥺</div>
+        </div>
+        <div class="polaroid" style="--r:3deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M14 30 L26 30 L28 44 L12 44 Z" fill="#4A3020"/><path d="M32 30 L50 30 L50 44 L32 44 Z" fill="#4A3020"/><path d="M14 44 Q20 52 28 44" fill="none" stroke="#4A3020" stroke-width="3"/><path d="M32 44 Q41 52 50 44" fill="none" stroke="#4A3020" stroke-width="3"/><path d="M18 22 L44 22 L42 30 L20 30 Z" fill="#7A2233"/></svg></div>
+            <span class="emoji">👟</span>
+          </div>
+          <div class="polaroid-cap">شلوار و کفش</div>
+          <div class="polaroid-back">سلیقه‌ت خفنه. هر بار یه چیزی می‌پوشی و من می‌گم «این دیگه چیه، چرا انقدر قشنگه» 😭💜</div>
+        </div>
+        <div class="polaroid" style="--r:-1.5deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M14 26 Q32 10 50 26 Q50 40 40 42 L24 42 Q14 40 14 26 Z" fill="#F5E6D3" stroke="#4A3020" stroke-width="2"/><circle cx="26" cy="28" r="2.5" fill="#4A3020"/><circle cx="38" cy="28" r="2.5" fill="#4A3020"/><path d="M28 36 Q32 39 36 36" fill="none" stroke="#4A3020" stroke-width="2"/><path d="M20 44 L44 44 L40 56 L24 56 Z" fill="#7A2233"/></svg></div>
+            <span class="emoji">🗣️</span>
+          </div>
+          <div class="polaroid-cap">شیرازی و متین</div>
+          <div class="polaroid-back">سحر، این متانت توی حرف زدنت با اون ته‌لهجه‌ی ناز شیرازی، دیگه واقعاً ظالمانه‌ست 🥹</div>
+        </div>
+        <div class="polaroid" style="--r:2.5deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M18 20 Q10 34 14 48 Q20 56 32 54 Q44 56 50 48 Q54 34 46 20 Q38 26 32 22 Q26 26 18 20 Z" fill="#F2C9A0" stroke="#4A3020" stroke-width="2"/><path d="M24 30 Q32 38 40 30" fill="none" stroke="#7A2233" stroke-width="2"/></svg></div>
+            <span class="emoji">🤲</span>
+          </div>
+          <div class="polaroid-cap">دستت رو گاز گرفتی</div>
+          <div class="polaroid-back">اون لحظه، من از اون نگرانیت سکته‌ی قلبی کرده بودم 😭🥹 سحر فدات شم که انقدر به فکرمی.</div>
+        </div>
+        <div class="polaroid" style="--r:-2.5deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><path d="M18 16 L46 16 L42 52 Q32 56 22 52 Z" fill="#F5F0E0" stroke="#4A3020" stroke-width="2"/><path d="M18 16 L46 16" stroke="#4A3020" stroke-width="3"/><path d="M24 26 Q32 30 40 26" fill="none" stroke="#7A2233" stroke-width="1.5"/><rect x="22" y="34" width="20" height="10" fill="#B8405A" opacity=".7"/></svg></div>
+            <span class="emoji">🥤</span>
+          </div>
+          <div class="polaroid-cap">لیوان دزدی سلف</div>
+          <div class="polaroid-back">آخه سحر، لیوان؟ 🤣 قربونت برم، تو حتی لیوان دزدیت هم بامزه‌ست.</div>
+          <div class="tape top" style="width:54px;height:16px;transform:translateX(-50%) rotate(-5deg)"></div>
+        </div>
+        <div class="polaroid" style="--r:3deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><rect x="8" y="22" width="48" height="24" rx="4" fill="#F5E29E" stroke="#4A3020" stroke-width="2"/><text x="32" y="38" font-size="13" text-anchor="middle" font-family="Lalezar" fill="#4A3020">۱۵۰۰</text><circle cx="14" cy="26" r="2" fill="#4A3020"/></svg></div>
+            <span class="emoji">😤</span>
+          </div>
+          <div class="polaroid-cap">«دیوث نو ۱۵۰۰»</div>
+          <div class="polaroid-back">من هنوز نمی‌دونم چی به چیه ولی هر بار یادم میاد می‌خندم. سحر، تو یه چیزایی می‌گی که من فقط می‌تونم بخندم و بگم قربونت برم 😂💜</div>
+        </div>
+        <div class="polaroid" style="--r:-2deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><circle cx="24" cy="30" r="9" fill="#F2C9A0" stroke="#4A3020" stroke-width="2"/><circle cx="42" cy="30" r="9" fill="#F2C9A0" stroke="#4A3020" stroke-width="2"/><path d="M33 34 Q36 44 42 48" fill="none" stroke="#4A3020" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <span class="emoji">🤗</span>
+          </div>
+          <div class="polaroid-cap">آیسودا رو بغل کردی</div>
+          <div class="polaroid-back">سحر، به جون خودم از دور داشتم می‌مردم از خنده 😂 یه چیزی توی این جسارتت هست که... خب، تحسینش می‌کنم 💜</div>
+        </div>
+        <div class="polaroid" style="--r:1.5deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><circle cx="32" cy="30" r="10" fill="none" stroke="#B08030" stroke-width="3"/><circle cx="32" cy="30" r="3" fill="#E0B860"/><path d="M22 44 Q32 50 42 44" fill="none" stroke="#4A3020" stroke-width="2"/></svg></div>
+            <span class="emoji">💍</span>
+          </div>
+          <div class="polaroid-cap">سلیقت توی اکسسوری</div>
+          <div class="polaroid-back">سلیقه‌ت خفنه، سحر. واقعاً. من که همیشه از دیدن اکسسوری‌هات ذوق می‌کنم 🥹💜</div>
+        </div>
+        <div class="polaroid" style="--r:-1.5deg">
+          <div class="polaroid-photo">
+            <div class="art"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="18" ry="10" fill="#F5E6D3" stroke="#4A3020" stroke-width="2"/><path d="M16 36 Q32 30 48 36" fill="none" stroke="#4A3020" stroke-width="1.5"/><path d="M30 22 L34 22 L33 30 L31 30 Z" fill="#4A3020"/></svg></div>
+            <span class="emoji">🍽️</span>
+          </div>
+          <div class="polaroid-cap">مدل غذا خوردن</div>
+          <div class="polaroid-back">حتی مدل غذا خوردنت سحر! 😅 این دیگه خودش یه هنره. قربون اون دستای هنرمندت برم 💜</div>
+        </div>
+      </div>
+
+      <p class="whisper center" style="margin-top:8px">(روی هر عکس بزن تا یه چیزی بگم 🥺)</p>
+    </div>
+  </section>
+
+  <!-- صفحه ۵: چای -->
+  <section class="page">
+    <div class="paper paper-stained">
+      <div class="stain" style="top:40px; left:20px; width:158px; height:158px"></div>
+      <div class="stain" style="bottom:60px; right:28px; width:118px; height:118px"></div>
+      <div class="stain" style="top:50%; left:50%; width:80px; height:80px; opacity:.55"></div>
+
+      <p class="word-reveal">و می‌دونی خفن‌ترین اتفاقی که افتاد چی بود؟</p>
+      <p class="word-reveal">تو دفتر انجمن واسم چای ریختی. من گفتم نمی‌خورم.</p>
+      <p class="word-reveal soft">با اون لحن و حالت زنونه و مهربانانت گفتی:</p>
+
+      <div class="tea-wrap">
+        <div class="tea-scene" id="teaScene">
+          <svg class="tea-svg" viewBox="0 0 340 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cupG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFDF8"/><stop offset=".5" stop-color="#FFF4E0"/><stop offset="1" stop-color="#F5E0C0"/>
+              </linearGradient>
+              <filter id="steamTurb" x="-40%" y="-70%" width="180%" height="240%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="4" result="t">
+                  <animate attributeName="baseFrequency" values="0.012 0.05;0.02 0.07;0.012 0.05" dur="8s" repeatCount="indefinite"/>
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+                <feGaussianBlur stdDeviation="2.4"/>
+              </filter>
+              <radialGradient id="cupShine" cx="35%" cy="25%">
+                <stop offset="0" stop-color="#FFF9F0" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#FFF9F0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="steam-group" filter="url(#steamTurb)">
+              <path d="M128 108 Q118 78 133 52 Q148 26 133 -4" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M160 108 Q150 78 165 52 Q180 26 165 -4" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M192 108 Q182 78 197 52 Q212 26 197 -4" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="160" cy="268" rx="128" ry="16" fill="#F5E6D3" stroke="#4A3020" stroke-width="3"/>
+            <ellipse cx="160" cy="264" rx="104" ry="10" fill="none" stroke="rgba(139,90,40,.3)" stroke-width="1"/>
+            <path d="M262 152 Q318 152 318 196 Q318 240 262 234" fill="none" stroke="#4A3020" stroke-width="4" stroke-linecap="round"/>
+            <path d="M75 118 L100 244 Q160 270 220 244 L245 118 Z" fill="url(#cupG)" stroke="#4A3020" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M100 132 L245 132" stroke="rgba(139,90,40,.15)" stroke-width="1" fill="none"/>
+            <path d="M110 158 Q160 173 210 158" fill="none" stroke="rgba(180,130,60,.65)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
+            <path d="M115 186 Q160 199 205 186" fill="none" stroke="rgba(180,130,60,.65)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
+            <path d="M120 214 Q160 225 200 214" fill="none" stroke="rgba(180,130,60,.65)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 5"/>
+            <ellipse cx="160" cy="118" rx="85" ry="14" fill="#FFF9F0" stroke="#4A3020" stroke-width="3"/>
+            <ellipse cx="160" cy="120" rx="76" ry="10" fill="#C89B6E" opacity=".92"/>
+            <ellipse cx="160" cy="119" rx="40" ry="5" fill="url(#cupShine)" opacity=".5"/>
+            <path d="M140 116 Q160 108 180 116" fill="none" stroke="#8B5A2B" stroke-width="1.5" opacity=".6"/>
+            <path d="M30 264 Q26 260 30 256 M34 268 Q30 264 34 260" fill="none" stroke="rgba(139,90,40,.4)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tea-msg" id="teaMsg">☕ روی فنجون بزن...</div>
+      </div>
+
+      <p class="word-reveal hand center" style="font-size:clamp(20px,2.8vw,26px); color:var(--wine); margin:20px 0; line-height:2.15">«حالا یه چای از دست من بخور»</p>
+
+      <p class="word-reveal">و من اونجا حس کردم <span class="hl">خوشبخت‌ترین آدم دنیام</span> که تو دوستمی.</p>
+      <p class="word-reveal soft">سحر، تو با یه «چای از دست من بخور» یه چیزایی رو توی من زنده کردی که فکر می‌کردم مردن 🥹💜</p>
+    </div>
+  </section>
+
+  <!-- صفحه ۶: قوانین -->
+  <section class="page">
+    <div class="paper paper-ruled">
+      <div class="fold"></div>
+      <div class="tape tl"></div>
+      <div class="tape tr" style="transform:rotate(-22deg)"></div>
+      <div class="stain" style="bottom:20px; left:-28px; width:96px; height:96px"></div>
+
+      <p class="word-reveal">این متن رو هر چقدر بنویسم کم نوشتم.</p>
+      <p class="word-reveal">نمی‌تونم همه چی رو به نگارش در بیارم چون بعضیاش واقعاً خارج از توان منه.</p>
+
+      <div class="sticky-note sticky-mint" style="transform:rotate(1.5deg); margin:22px auto">ولی خواهش می‌کنم... 🙏</div>
+
+      <div class="rules">
+        <div class="rule-item"><div class="rule-num">۱</div><div class="rule-text">همیشه همین‌قدر خفن باش.</div></div>
+        <div class="rule-item"><div class="rule-num">۲</div><div class="rule-text">همیشه همین‌قدر دوست‌داشتنی باش.</div></div>
+        <div class="rule-item"><div class="rule-num">۳</div><div class="rule-text">همیشه عکس پروفایل بذار.<span class="rule-note">(ولی بدون فیلتر 🤣)</span></div></div>
+        <div class="rule-item"><div class="rule-num">۴</div><div class="rule-text">همیشه مقنعه بپوش.</div></div>
+        <div class="rule-item"><div class="rule-num">۵</div><div class="rule-text">همیشه شیرازی حرف بزن.</div></div>
+        <div class="rule-item"><div class="rule-num">۶</div><div class="rule-text">همیشه نفر سوم کلاستون شو.<span class="rule-note">(وای من که درس نخوندم 🤣)</span></div></div>
+        <div class="rule-item"><div class="rule-num">۷</div><div class="rule-text">همیشه آدم باش. 😭🤣</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحه ۷: امضا -->
+  <section class="page">
+    <div class="paper paper-plain">
+      <div class="stain" style="top:-20px; right:-28px; width:122px; height:122px"></div>
+
+      <p class="word-reveal hand center" style="font-size:clamp(20px,2.8vw,26px); color:var(--wine); line-height:2.15">سحر جونم 🥹💜</p>
+      <p class="word-reveal">خدا نکنه یه روز نباشی. قربون اون دل مهربونت برم.</p>
+
+      <div class="signature-block reveal">
+        <div class="signature-name">آرتمیس</div>
+        <div class="signature-note">(که سحر شریفی صداش می‌کنه 🤣)</div>
+        <div class="wax-seal">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <filter id="waxRough" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="2" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <radialGradient id="waxG" cx="35%" cy="30%">
+                <stop offset="0" stop-color="#ec5a6a"/>
+                <stop offset=".5" stop-color="#a02840"/>
+                <stop offset="1" stop-color="#5a1020"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="44" fill="url(#waxG)" filter="url(#waxRough)"/>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2" filter="url(#waxRough)"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2" stroke-dasharray="3 4"/>
+            <circle cx="50" cy="50" r="26" fill="rgba(0,0,0,.15)"/>
+          </svg>
+          <span>آ</span>
+        </div>
+        <div class="witness-line">
+          شاهد: هیچ‌کس.<br>
+          چون کسی نفهمید من چرا انقدر خوشحالم 🍊
+        </div>
+      </div>
+
+      <p class="whisper center" style="margin-top:20px">
+        پ.ن: اگه تا اینجا خوندی، یعنی واقعاً دوستمی 🥺<br>
+        پ.ن ۲: لیوان سلف رو پس بده 🤣
+      </p>
+
+      <div class="final-actions">
+        <button class="action-btn b1" data-g="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1 6 2 6-1-4-3-6 1z"/></svg>
+          سورپرایز
+        </button>
+        <button class="action-btn b2" data-g="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>
+          قربون صدقه
+        </button>
+        <button class="action-btn b3" data-g="3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10h14M7 16h10"/></svg>
+          یادت باشه
+        </button>
+      </div>
+      <div class="action-msg" id="actionMsg">روی یکی از دکمه‌ها بزن تا یه چیزی بشنوی 🥹</div>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="dust"></canvas>
+
+<script>
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const rand = (a,b) => a + Math.random()*(b-a);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= صدا ================= */
+const audio = { ctx:null, master:null, reverb:null, started:false };
+
+function makeReverb(ctx, dur = 3.4){
+  const conv = ctx.createConvolver();
+  const rate = ctx.sampleRate, len = rate * dur;
+  const buf = ctx.createBuffer(2, len, rate);
+  for(let ch=0; ch<2; ch++){
+    const d = buf.getChannelData(ch);
+    for(let i=0;i<len;i++){
+      const t = i/len;
+      d[i] = (Math.random()*2-1) * Math.pow(1 - t, 2.2) * (1 + 0.3*Math.sin(t*40));
+    }
+  }
+  conv.buffer = buf;
+  return conv;
+}
+
+const CHORDS = [
+  [174.61,220,261.63],
+  [196,246.94,293.66],
+  [220,261.63,329.63],
+  [130.81,174.61,196,261.63],
+  [146.83,196,246.94],
+  [164.81,220,261.63]
+];
+const MELODY = [523.25,587.33,659.25,698.46,783.99,880,1046.5,1174.66];
+const BASS   = [43.65,49,55,65.41,73.42];
+let ci = 0, bi = 0;
+
+function playChord(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime, ch = CHORDS[ci++ % CHORDS.length];
+  ch.forEach((f,i)=>{
+    const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
+    o.type = i===0 ? 'sine' : (i===1 ? 'triangle' : 'sine');
+    o.frequency.value = f; o.detune.value = rand(-6,6);
+    fl.type = 'lowpass';
+    fl.frequency.setValueAtTime(420, now);
+    fl.frequency.linearRampToValueAtTime(1600, now+3.4);
+    fl.frequency.linearRampToValueAtTime(420, now+7.4);
+    fl.Q.value = 1.4;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.085, now+2.8);
+    g.gain.setValueAtTime(0.085, now+4.4);
+    g.gain.linearRampToValueAtTime(0.0001, now+8);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    o.connect(fl); fl.connect(g);
+    if(pan){ pan.pan.value = (i-1)*0.35; g.connect(pan); pan.connect(audio.master); pan.connect(audio.reverb); }
+    else   { g.connect(audio.master); g.connect(audio.reverb); }
+    o.start(now); o.stop(now+8.4);
+  });
+}
+function loopChord(){ playChord(); setTimeout(loopChord, 8200); }
+
+function playBass(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime, f = BASS[bi++ % BASS.length];
+  const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
+  o.type = 'sine'; o.frequency.value = f;
+  fl.type = 'lowpass'; fl.frequency.value = 240;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.13, now+0.5);
+  g.gain.linearRampToValueAtTime(0.08, now+3);
+  g.gain.linearRampToValueAtTime(0.0001, now+6);
+  o.connect(fl); fl.connect(g); g.connect(audio.master);
+  o.start(now); o.stop(now+7);
+}
+function loopBass(){ playBass(); setTimeout(loopBass, 6800); }
+
+function playNote(emphasis=false){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime, f = pick(MELODY);
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  o.type = 'sine'; o.frequency.value = f; o.detune.value = rand(-8,8);
+  const peak = emphasis ? 0.1 : 0.055;
+  const dur = emphasis ? 3.6 : 2.4;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(peak, now+0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+  o.connect(g);
+  if(pan){ pan.pan.value = rand(-0.35,0.35); g.connect(pan); pan.connect(audio.master); pan.connect(audio.reverb); }
+  else   { g.connect(audio.master); g.connect(audio.reverb); }
+  o.start(now); o.stop(now+dur+0.5);
+}
+function loopNote(){ playNote(); setTimeout(loopNote, 1300 + Math.random()*2800); }
+
+function playBell(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  if(Math.random() > 0.55) return;
+  const ctx = audio.ctx, now = ctx.currentTime, f = pick(MELODY)*2;
+  const carrier = ctx.createOscillator(), mod = ctx.createOscillator();
+  const modGain = ctx.createGain(), g = ctx.createGain();
+  const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  carrier.type = 'sine'; carrier.frequency.value = f;
+  mod.type = 'sine'; mod.frequency.value = f*2.01;
+  modGain.gain.value = f*0.5;
+  mod.connect(modGain); modGain.connect(carrier.frequency);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.04, now+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+3.4);
+  carrier.connect(g);
+  if(pan){ pan.pan.value = rand(-0.4,0.4); g.connect(pan); pan.connect(audio.reverb); }
+  else   { g.connect(audio.reverb); }
+  carrier.start(now); mod.start(now);
+  carrier.stop(now+4); mod.stop(now+4);
+}
+function loopBell(){ playBell(); setTimeout(loopBell, 3600 + Math.random()*4800); }
+
+function pageTurnSound(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * 0.42);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++){
+    const t = i/len;
+    d[i] = (Math.random()*2-1) * Math.pow(1-t, 2.2) * Math.min(1, t*30);
+  }
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(2400, now);
+  bp.frequency.exponentialRampToValueAtTime(680, now+0.36);
+  bp.Q.value = 1.1;
+  const g = ctx.createGain(); g.gain.value = 0.09;
+  src.connect(bp); bp.connect(g); g.connect(audio.master); g.connect(audio.reverb);
+  src.start(now);
+}
+
+function penScratchSound(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime;
+  for(let s=0; s<3; s++){
+    const t0 = now + s*0.14 + rand(-0.02,0.02);
+    const len = Math.floor(ctx.sampleRate * 0.12);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<len;i++){
+      const t = i/len;
+      d[i] = (Math.random()*2-1) * Math.pow(1-t, 1.5) * (1 + 0.4*Math.sin(t*80));
+    }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.value = 3200; bp.Q.value = 2;
+    const g = ctx.createGain(); g.gain.value = 0.05;
+    src.connect(bp); bp.connect(g); g.connect(audio.master);
+    src.start(t0);
+  }
+}
+
+function teaSound(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime;
+  const len = Math.floor(ctx.sampleRate * 0.55);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<len;i++){
+    const t = i/len;
+    d[i] = (Math.random()*2-1) * Math.pow(1-t, 1.5) * (0.5 + 0.5*Math.sin(t*30));
+  }
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(900, now);
+  bp.frequency.linearRampToValueAtTime(1500, now+0.3);
+  bp.Q.value = 0.9;
+  const g = ctx.createGain(); g.gain.value = 0.06;
+  src.connect(bp); bp.connect(g); g.connect(audio.master);
+  src.start(now);
+  [0.14, 0.3, 0.5].forEach((t,i)=>{
+    const o = ctx.createOscillator(), gg = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(700 + i*180, now+t);
+    o.frequency.exponentialRampToValueAtTime(1100 + i*180, now+t+0.08);
+    gg.gain.setValueAtTime(0.0001, now+t);
+    gg.gain.linearRampToValueAtTime(0.035, now+t+0.01);
+    gg.gain.exponentialRampToValueAtTime(0.0001, now+t+0.18);
+    o.connect(gg); gg.connect(audio.master); gg.connect(audio.reverb);
+    o.start(now+t); o.stop(now+t+0.25);
+  });
+}
+
+function popSound(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(520, now);
+  o.frequency.exponentialRampToValueAtTime(880, now+0.08);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.065, now+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+0.22);
+  o.connect(g); g.connect(audio.master); g.connect(audio.reverb);
+  o.start(now); o.stop(now+0.3);
+}
+
+function stampSound(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(140, now);
+  o.frequency.exponentialRampToValueAtTime(60, now+0.1);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.linearRampToValueAtTime(0.15, now+0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+0.18);
+  o.connect(g); g.connect(audio.master); g.connect(audio.reverb);
+  o.start(now); o.stop(now+0.25);
+}
+
+function heartbeat(){
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  const ctx = audio.ctx, now = ctx.currentTime;
+  [0, 0.18].forEach((t, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(58 - i*10, now+t);
+    g.gain.setValueAtTime(0.0001, now+t);
+    g.gain.linearRampToValueAtTime(0.12 - i*0.04, now+t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+t+0.15);
+    o.connect(g); g.connect(audio.master);
+    o.start(now+t); o.stop(now+t+0.2);
+  });
+}
+
+function initAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  audio.ctx = ctx;
+  const master = ctx.createGain();
+  master.gain.value = 0.0001;
+  master.gain.linearRampToValueAtTime(0.32, ctx.currentTime + 2.2);
+  master.connect(ctx.destination);
+  audio.master = master;
+  const rev = makeReverb(ctx, 3.4);
+  const wet = ctx.createGain(); wet.gain.value = 0.55;
+  rev.connect(wet); wet.connect(master);
+  audio.reverb = rev;
+
+  loopChord();
+  setTimeout(loopBass, 1900);
+  setTimeout(loopNote, 1200);
+  setTimeout(loopBell, 4600);
+
+  document.addEventListener('mousemove', () => {
+    if(ctx.state !== 'running') return;
+    if(Math.random() < 0.005) playNote();
+  });
+}
+
+function toggleMusic(){
+  const btn = $('#musicBtn');
+  if(!audio.ctx){
+    initAudio();
+    btn.classList.add('playing');
+    audio.started = true;
+    return;
+  }
+  if(audio.ctx.state === 'running'){
+    audio.ctx.suspend();
+    btn.classList.remove('playing');
+  } else {
+    audio.ctx.resume();
+    btn.classList.add('playing');
+  }
+}
+$('#musicBtn').addEventListener('click', toggleMusic);
+
+document.addEventListener('click', e => {
+  if(!audio.ctx || audio.ctx.state !== 'running') return;
+  if(e.target.closest('button,.polaroid,.quote-card,.tea-scene,.action-btn,.rule-item,.diary-cover')) return;
+  playNote(true);
+});
+
+/* ================= باز شدن کاور ================= */
+const cover = $('#cover');
+const diary = $('#diary');
+let coverOpened = false;
+
+cover.addEventListener('click', () => {
+  if(coverOpened) return;
+  coverOpened = true;
+  cover.classList.add('opened');
+  diary.classList.add('revealed');
+  if(!audio.ctx){ initAudio(); $('#musicBtn').classList.add('playing'); audio.started = true; }
+  setTimeout(pageTurnSound, 600);
+  setTimeout(() => { cover.style.display = 'none'; }, 2000);
+  setTimeout(() => window.scrollTo({top:0, behavior:'smooth'}), 400);
+  setTimeout(() => heartbeat(), 700);
+});
+
+/* ================= نوار پیشرفت ================= */
+const fill = $('#progressFill');
+const fruit = $('#progressFruit');
+function updateProgress(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const p = max > 0 ? h.scrollTop / max : 0;
+  fill.style.width = (p*100) + '%';
+  fruit.style.right = (p*100) + '%';
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+/* ================= word-reveal با TreeWalker ================= */
+$$('.word-reveal').forEach(p => {
+  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  let idx = 0;
+  nodes.forEach(node => {
+    const parts = node.nodeValue.split(/(\s+)/);
+    const frag = document.createDocumentFragment();
+    parts.forEach(part => {
+      if(!part) return;
+      if(/^\s+$/.test(part)){
+        frag.appendChild(document.createTextNode(part));
+      } else {
+        const s = document.createElement('span');
+        s.textContent = part;
+        s.style.setProperty('--i', idx++);
+        frag.appendChild(s);
+      }
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+});
+
+/* ================= IntersectionObserver ================= */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+$$('.word-reveal, .reveal, .rule-item').forEach(el => io.observe(el));
+
+/* ================= ورق زدن ================= */
+let lastPage = -1;
+const pages = $$('.page');
+const pio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting && e.intersectionRatio > 0.35){
+      const i = pages.indexOf(e.target);
+      if(i !== lastPage){
+        lastPage = i;
+        e.target.classList.add('turn-in');
+        setTimeout(() => e.target.classList.remove('turn-in'), 1300);
+        pageTurnSound();
+        // وقتی به صفحه امضا رسیدیم، ضربان قلب
+        if(i === pages.length - 1) setTimeout(heartbeat, 400);
+      }
+    }
+  });
+}, {threshold:[0.35, 0.6]});
+pages.forEach(p => pio.observe(p));
+
+/* ================= پلارویدها ================= */
+$$('.polaroid').forEach(pol => {
+  pol.addEventListener('click', e => {
+    pol.classList.toggle('flipped');
+    if(pol.classList.contains('flipped')){
+      burst(e.clientX, e.clientY, ['💜','🥹','🥺','🥰','✨'], 8);
+      popSound();
+    }
+  });
+});
+
+/* ================= نقل‌قول‌ها ================= */
+$$('.quote-card').forEach(card => {
+  card.addEventListener('click', e => {
+    card.classList.toggle('flipped');
+    if(card.classList.contains('flipped')){
+      burst(e.clientX, e.clientY, ['✨','⭐','🌟'], 6);
+      popSound();
+    }
+  });
+});
+
+/* ================= چای ================= */
+const teaScene = $('#teaScene');
+const teaMsg = $('#teaMsg');
+const teaMsgs = [
+  '☕ سحر، این چایی رو از دست تو خوردم و یادم نمی‌ره 🥹',
+  '☕ حالا که فکر می‌کنم، اون چایی بهترین چایی عمرم بود 💜',
+  '☕ قربون اون دستای مهربونت برم که چایی ریختن 🥺',
+  '☕ سحر، بازم چایی مهمون من! 😄',
+  '☕ وای یادش بخیر... خوشبخت‌ترین آدم دنیا بودم اون لحظه 😭'
+];
+let teaIdx = 0;
+teaScene.addEventListener('click', e => {
+  teaScene.classList.add('steaming');
+  setTimeout(() => teaScene.classList.remove('steaming'), 2400);
+  teaMsg.textContent = teaMsgs[teaIdx++ % teaMsgs.length];
+  teaMsg.classList.remove('pop'); void teaMsg.offsetWidth; teaMsg.classList.add('pop');
+  // موج روی چای
+  const rip = document.createElement('div');
+  rip.className = 'tea-ripple';
+  teaScene.appendChild(rip);
+  setTimeout(() => rip.remove(), 1700);
+  burst(e.clientX, e.clientY, ['☕','💜','🤍','🥹'], 10);
+  teaSound();
+});
+
+/* ================= قوانین ================= */
+$$('.rule-item').forEach(r => {
+  r.addEventListener('click', () => {
+    r.classList.toggle('done');
+    if(r.classList.contains('done')) popSound();
+  });
+});
+
+/* ================= دکمه‌های پایانی ================= */
+const actionGroups = {
+  1: [
+    '🍊 سحر، تو بهترین اتفاق زندگیمی 🥹',
+    '💛 می‌دونی چیه؟ حتی اگه دنیا تموم بشه، بازم تو رو دارم 💜',
+    '☕ یه چای دیگه مهمون من! 🥰',
+    '✨ مرسی که هستی. همین. همین کافیه 🥺',
+    '🌟 سحر، تو یه هدیه‌ی آسمونی هستی 💜',
+    '🤍 من هر روز که بیدار می‌شم، بابت داشتن تو خدا رو شکر می‌کنم 🥹',
+    '🍊 سحر، فدات شم والا 🥹'
+  ],
+  2: [
+    '💜 سحر فدات شم والا 🥹',
+    '💜 قربون شکل ماهت بشم 🥺',
+    '💜 قربونت برم، تو چی هستی اصلاً؟ 😭',
+    '💜 فدای اون چشمای قهوه‌ایت 🥹',
+    '💜 خدا نکنه یه روز نباشی 💜',
+    '💜 سحر، تو بهترین اتفاق زندگیمی 🥰',
+    '💜 قربون اون دستای هنرمندت برم 🥹',
+    '💜 سحر، تو چرا اینقدر قشنگی؟ 🥺',
+    '💜 فدای اون لحن شیرازی‌ت بشم 💜',
+    '💜 قربون اون دل مهربونت برم 🥹',
+    '💜 سحر، اگه یه روزی نباشی من چی کار کنم؟ 😭',
+    '💜 فدای اون خنده‌هات بشم 🥹'
+  ],
+  3: [
+    '🥹 یادت باشه: همیشه همین‌قدر خفن باش.',
+    '🥹 یادت باشه: همیشه عکس پروفایل بذار (بدون فیلتر 🤣)',
+    '🥹 یادت باشه: همیشه شیرازی حرف بزن.',
+    '🥹 یادت باشه: همیشه آدم باش 😭',
+    '🥹 یادت باشه: من همیشه اینجام 💜',
+    '🥹 یادت باشه: لیوان سلف رو پس بده 🤣',
+    '🥹 یادت باشه: همیشه همین‌قدر دوست‌داشتنی باش.',
+    '🥹 یادت باشه: قربون شکل ماهت بشم 🥺'
+  ]
+};
+const actionState = {1:0, 2:0, 3:0};
+const actionMsg = $('#actionMsg');
+
+$$('.action-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const g = btn.dataset.g;
+    const list = actionGroups[g];
+    actionMsg.textContent = list[actionState[g]++ % list.length];
+    actionMsg.classList.remove('pop'); void actionMsg.offsetWidth; actionMsg.classList.add('pop');
+    burst(e.clientX, e.clientY, ['💛','💜','🥹','🍊','✨'], 12);
+    popSound();
+  });
+});
+
+/* ================= انفجار قلب ================= */
+function burst(x, y, emojis = ['❤️','💛','💜','🧡','🥹','🥺','✨'], count = 12){
+  if(reduced) return;
+  for(let i=0; i<count; i++){
+    const el = document.createElement('div');
+    el.textContent = pick(emojis);
+    el.style.cssText = `
+      position:fixed; left:${x}px; top:${y}px;
+      font-size:${16 + Math.random()*18}px;
+      pointer-events:none; z-index:99999;
+      transform:translate(-50%,-50%);
+      will-change:transform,opacity;
+    `;
+    document.body.appendChild(el);
+    const angle = (Math.PI*2*i)/count + Math.random()*0.6;
+    const dist = 80 + Math.random()*150;
+    const dx = Math.cos(angle)*dist;
+    const dy = Math.sin(angle)*dist;
+    el.animate([
+      {transform:'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity:1},
+      {transform:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2) rotate(${(Math.random()-.5)*360}deg)`, opacity:1, offset:.6},
+      {transform:`translate(calc(-50% + ${dx*1.3}px), calc(-50% + ${dy*1.3 + 60}px)) scale(.5) rotate(${(Math.random()-.5)*720}deg)`, opacity:0}
+    ], {duration: 1100 + Math.random()*500, easing:'cubic-bezier(.16,1,.3,1)'})
+    .onfinish = () => el.remove();
+  }
+}
+
+/* ================= پروانه‌های ارگانیک ================= */
+class Butterfly {
+  constructor(el, opts = {}){
+    this.el = el;
+    this.wings = [...el.querySelectorAll('.wing')];
+    this.x = opts.x ?? rand(-40, innerWidth*0.5);
+    this.y = opts.y ?? rand(innerHeight*0.1, innerHeight*0.6);
+    this.tx = rand(0, innerWidth);
+    this.ty = rand(0, innerHeight*0.75);
+    this.vx = rand(-0.4, 0.4);
+    this.vy = rand(-0.25, 0.25);
+    this.t = rand(0, 100);
+    this.phase = rand(0, 6.28);
+    this.speed = opts.speed ?? 1;
+    this.scale = opts.scale ?? 1;
+    this.retarget = 0;
+    this.update(16);
+  }
+  update(dtMs){
+    if(reduced) return;
+    const dt = Math.min(dtMs, 50) / 1000;
+    this.t += dt;
+    this.retarget -= dt;
+    if(this.retarget <= 0){
+      this.tx = rand(-40, innerWidth + 40);
+      this.ty = rand(-20, innerHeight*0.8);
+      this.retarget = rand(2.5, 6.5);
+    }
+    const dx = this.tx - this.x, dy = this.ty - this.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const ax = (dx/d) * 0.85, ay = (dy/d) * 0.55;
+    const nx = Math.sin(this.t*1.9 + this.phase) * 0.65;
+    const ny = Math.cos(this.t*1.3 + this.phase) * 0.45;
+    this.vx += (ax + nx - this.vx) * 0.012 * this.speed;
+    this.vy += (ay + ny - this.vy) * 0.012 * this.speed;
+    const sp = Math.hypot(this.vx, this.vy);
+    const maxSp = 0.95 * this.speed;
+    if(sp > maxSp){ this.vx *= maxSp/sp; this.vy *= maxSp/sp; }
+    this.x += this.vx * dt * 60 * 2.1;
+    this.y += this.vy * dt * 60 * 2.1;
+    if(this.x < -60){ this.x = -60; this.vx = Math.abs(this.vx); }
+    if(this.x > innerWidth+60){ this.x = innerWidth+60; this.vx = -Math.abs(this.vx); }
+    if(this.y < -40){ this.y = -40; this.vy = Math.abs(this.vy); }
+    if(this.y > innerHeight+40){ this.y = innerHeight+40; this.vy = -Math.abs(this.vy); }
+
+    const heading = Math.atan2(this.vy, this.vx);
+    const tilt = Math.max(-0.5, Math.min(0.5, heading*0.5));
+    this.phase += dt * (7 + sp*7);
+    const flap = Math.abs(Math.sin(this.phase));
+    const sx = 0.45 + 0.55*flap;
+    const rot = (flap - 0.5) * 10;
+
+    this.el.style.transform = `translate3d(${this.x}px, ${this.y}px, 0) rotate(${tilt}rad) scale(${this.scale})`;
+    this.wings.forEach(w => { w.style.transform = `scaleX(${sx}) rotate(${rot}deg)`; });
+  }
+}
+
+function initButterflies(){
+  if(reduced) return;
+  const bf1 = new Butterfly($('#bf1'), {speed:1.1, scale:1});
+  const bf2 = new Butterfly($('#bf2'), {speed:0.75, scale:0.85});
+  const arr = [bf1, bf2];
+  let last = performance.now();
+  function tick(now){
+    const dt = now - last; last = now;
+    arr.forEach(b => b.update(dt));
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+initButterflies();
+
+/* ================= کانواس گرد و غبار ================= */
+const canvas = $('#dust');
+const c = canvas.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resizeCanvas(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  c.setTransform(DPR,0,0,DPR,0,0);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const EMOJIS = ['🤍','🍊','✨','💛','☕'];
+const parts = [];
+function makePart(){
+  const emoji = Math.random() < 0.22;
+  return {
+    x: rand(0, W),
+    y: emoji ? H + 30 : rand(0, H),
+    vx: rand(-0.25, 0.25),
+    vy: emoji ? -rand(0.25, 0.7) : -rand(0.15, 0.5),
+    r: emoji ? rand(11, 18) : rand(1, 2.6),
+    a: emoji ? rand(0.35, 0.6) : rand(0.15, 0.45),
+    emoji: emoji ? pick(EMOJIS) : null,
+    sway: rand(0, 6.28),
+    swaySp: rand(0.4, 1.1)
+  };
+}
+for(let i=0; i<28; i++) parts.push(makePart());
+
+function drawDust(){
+  c.clearRect(0, 0, W, H);
+  for(const p of parts){
+    p.sway += 0.01 * p.swaySp;
+    p.x += p.vx + Math.sin(p.sway) * 0.35;
+    p.y += p.vy;
+    if(p.y < -40 || p.x < -40 || p.x > W+40){
+      Object.assign(p, makePart());
+      p.y = H + 30;
+    }
+    if(p.emoji){
+      c.globalAlpha = p.a;
+      c.font = `${p.r * 1.7}px serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(p.emoji, p.x, p.y);
+    } else {
+      const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r*4);
+      g.addColorStop(0, `rgba(255,225,160,${p.a})`);
+      g.addColorStop(1, 'rgba(255,225,160,0)');
+      c.fillStyle = g;
+      c.beginPath();
+      c.arc(p.x, p.y, p.r*4, 0, 6.28);
+      c.fill();
+    }
+  }
+  c.globalAlpha = 1;
+  requestAnimationFrame(drawDust);
+}
+if(!reduced) drawDust();
+
+/* ================= باران برگ (فقط در صفحه چای) ================= */
+const leafSVG = `<svg viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg"><path d="M20 2 Q5 15 8 30 Q11 42 20 47 Q29 42 32 30 Q35 15 20 2 Z" fill="#C9A875" stroke="#8B6B3A" stroke-width="1"/><path d="M20 4 L20 46" stroke="#8B6B3A" stroke-width="1"/></svg>`;
+const leafColors = ['#C9A875','#B8405A','#E0B860','#8B5A2B'];
+
+function spawnLeaves(){
+  if(reduced) return;
+  const N = 14;
+  for(let i=0; i<N; i++){
+    const el = document.createElement('div');
+    el.className = 'leaf-fall';
+    el.innerHTML = leafSVG;
+    const size = rand(18, 34);
+    el.style.width = size + 'px';
+    el.style.height = (size*1.25) + 'px';
+    el.style.left = rand(0, 100) + 'vw';
+    el.style.top = '-60px';
+    el.style.opacity = rand(.6, .95);
+    el.style.filter = `hue-rotate(${rand(-30,30)}deg) saturate(${rand(.8,1.4)})`;
+    document.body.appendChild(el);
+    const dur = rand(7000, 12000);
+    const delay = rand(0, 4000);
+    const drift = rand(-120, 120);
+    const rot = rand(-360, 360);
+    el.animate([
+      {transform:`translate(0,0) rotate(0deg)`, opacity:0},
+      {opacity:1, offset:.1},
+      {opacity:1, offset:.85},
+      {opacity:0, offset:1, transform:`translate(${drift}px, ${innerHeight+120}px) rotate(${rot}deg)`}
+    ], {duration: dur, delay: delay, easing:'ease-in'})
+    .onfinish = () => el.remove();
+  }
+}
+// هر بار که صفحه چای دیده شد
+const teaPage = pages[5];
+let leavesSpawned = false;
+const leafObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !leavesSpawned){
+      leavesSpawned = true;
+      spawnLeaves();
+      setTimeout(() => { leavesSpawned = false; }, 15000);
+    }
+  });
+}, {threshold:0.3});
+if(teaPage) leafObs.observe(teaPage);
+
+/* ================= نور موس ================= */
+const light = $('#cursorLight');
+if(matchMedia('(pointer:fine)').matches){
+  window.addEventListener('mousemove', e => {
+    light.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+    light.style.opacity = '1';
+  });
+  window.addEventListener('mouseleave', () => { light.style.opacity = '0'; });
+}
+
+/* ================= صدای مهر (وقتی صفحه ۱ دیده شد) ================= */
+const stampPage = pages[1];
+let stampPlayed = false;
+const stampObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !stampPlayed){
+      stampPlayed = true;
+      setTimeout(stampSound, 600);
+      setTimeout(penScratchSound, 1600);
+    }
+  });
+}, {threshold:0.4});
+if(stampPage) stampObs.observe(stampPage);
+
+</script>
+</body>
+</html>
